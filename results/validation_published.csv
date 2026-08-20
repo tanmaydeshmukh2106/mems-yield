@@ -1,0 +1,6 @@
+reference,L_um,bend_um,f_meas_MHz,f_model_MHz,err_pct,confident
+"Nguyen 1997 (tutorial), 100 MHz CC beam",12.9,2.0,100.0,99.76806721081603,-0.23193278918397425,True
+"Lin et al. 2004b, CC beam (Table 1, review)",40.0,2.0,9.34,9.939169605844835,6.415092139666326,True
+"Wang et al. 2000, free-free beam",13.1,2.05,92.0,99.16359283355105,7.78651394951201,True
+"Pourkamali et al. 2003, SCS lateral CC beam (long)",700.0,6.0,0.08,0.10719630960098002,33.995387001225026,False
+"Pourkamali et al. 2003, SCS lateral CC beam (short)",200.0,10.0,3.2,2.188591321020009,-31.606521218124715,False

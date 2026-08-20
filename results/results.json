@@ -1,0 +1,405 @@
+{
+  "validation_published": {
+    "devices": [
+      {
+        "reference": "Nguyen 1997 (tutorial), 100 MHz CC beam",
+        "L_um": 12.9,
+        "bend_um": 2.0,
+        "f_meas_MHz": 100.0,
+        "f_model_MHz": 99.76806721081603,
+        "err_pct": -0.23193278918397425,
+        "confident": true
+      },
+      {
+        "reference": "Lin et al. 2004b, CC beam (Table 1, review)",
+        "L_um": 40.0,
+        "bend_um": 2.0,
+        "f_meas_MHz": 9.34,
+        "f_model_MHz": 9.939169605844835,
+        "err_pct": 6.415092139666326,
+        "confident": true
+      },
+      {
+        "reference": "Wang et al. 2000, free-free beam",
+        "L_um": 13.1,
+        "bend_um": 2.05,
+        "f_meas_MHz": 92.0,
+        "f_model_MHz": 99.16359283355105,
+        "err_pct": 7.78651394951201,
+        "confident": true
+      },
+      {
+        "reference": "Pourkamali et al. 2003, SCS lateral CC beam (long)",
+        "L_um": 700.0,
+        "bend_um": 6.0,
+        "f_meas_MHz": 0.08,
+        "f_model_MHz": 0.10719630960098002,
+        "err_pct": 33.995387001225026,
+        "confident": false
+      },
+      {
+        "reference": "Pourkamali et al. 2003, SCS lateral CC beam (short)",
+        "L_um": 200.0,
+        "bend_um": 10.0,
+        "f_meas_MHz": 3.2,
+        "f_model_MHz": 2.188591321020009,
+        "err_pct": -31.606521218124715,
+        "confident": false
+      }
+    ],
+    "mean_err_pct_confident": 4.656557766664787,
+    "anchor_factor_k": 0.956600300344872,
+    "sensitivity": {
+      "implied_linewidth_um": 2.192307692307692,
+      "implied_length_um": 17.868151035252883,
+      "df_model_MHz": 2.6000503257364334,
+      "df_published_MHz": 2.6,
+      "frac_model_pct": 4.5614035087719165,
+      "frac_published_pct": 4.56140350877193
+    }
+  },
+  "dataset": {
+    "n_designs": 22773,
+    "n_evals": 1457472,
+    "seconds": 2.99
+  },
+  "surrogate": {
+    "L1_own_task_mape_pct": 2.153888635284369,
+    "L1_fabricated_mape_pct": 6.561031678469364,
+    "L1_fabricated_bias_pct": 6.333906881092465,
+    "L2_fabricated_mape_pct": 0.40172412204171903,
+    "L2_fabricated_bias_pct": 0.05757048911508608,
+    "L3_fabricated_mape_pct": 0.430785678128838,
+    "L3_fabricated_bias_pct": -0.08319523141729399,
+    "yield_mae_pp_mlp": 1.0131398953269215,
+    "yield_mae_pp_gbt": 3.6465437577724793,
+    "yield_r_mlp_viable": 0.9541369991231355
+  },
+  "speedup_vs_mc": 63.00135318472824,
+  "conformal": [
+    {
+      "target": 0.8,
+      "cov_constant": 0.8070676031606673,
+      "width_constant": 0.002550815069765733,
+      "cov_normalised": 0.805531167690957,
+      "width_normalised": 0.0037839615478164855
+    },
+    {
+      "target": 0.9,
+      "cov_constant": 0.9062774363476734,
+      "width_constant": 0.0046291941899756495,
+      "cov_normalised": 0.9060579455662863,
+      "width_normalised": 0.00530042896065404
+    },
+    {
+      "target": 0.95,
+      "cov_constant": 0.957638279192274,
+      "width_constant": 0.009883159365980276,
+      "cov_normalised": 0.9512730465320457,
+      "width_normalised": 0.00716121893461643
+    },
+    {
+      "target": 0.99,
+      "cov_constant": 0.9923178226514486,
+      "width_constant": 0.09185348371573632,
+      "cov_normalised": 0.9920983318700615,
+      "width_normalised": 0.017417772197164266
+    }
+  ],
+  "design": [
+    {
+      "method": "M1 nominal (literature)",
+      "L_um": 161.9020054225861,
+      "w_um": 3.029781381547746,
+      "h_um": 24.79097197709681,
+      "g_um": 1.6431709185383097,
+      "V": 35.760673000477254,
+      "f_nominal_MHz": 0.999998973361812,
+      "f_fab_mean_MHz": 0.9164138283042849,
+      "rel_spread_pct": 4.066577802810284,
+      "yield_pct": 3.41796875,
+      "n_failed": 0
+    },
+    {
+      "method": "M2 bias-compensated (industry)",
+      "L_um": 253.29789370180282,
+      "w_um": 7.592487422881592,
+      "h_um": 25.571000128743126,
+      "g_um": 1.715359351228784,
+      "V": 5.941828554496169,
+      "f_nominal_MHz": 1.0358582202211615,
+      "f_fab_mean_MHz": 0.9998303546035554,
+      "rel_spread_pct": 1.524868306186977,
+      "yield_pct": 68.1640625,
+      "n_failed": 0
+    },
+    {
+      "method": "M3a yield-aware, surrogate only",
+      "L_um": 304.46433886941225,
+      "w_um": 10.919346600839694,
+      "h_um": 19.768072602594515,
+      "g_um": 3.859182776072859,
+      "V": 7.511987425386906,
+      "f_nominal_MHz": 1.0312025867029972,
+      "f_fab_mean_MHz": 1.0085857151467557,
+      "rel_spread_pct": 1.0225595853246254,
+      "yield_pct": 71.484375,
+      "n_failed": 0
+    },
+    {
+      "method": "M3 yield-aware, screen+verify (ours)",
+      "L_um": 309.61546698980595,
+      "w_um": 11.177321872722727,
+      "h_um": 15.287886395696345,
+      "g_um": 3.4485063534699747,
+      "V": 16.92359086126089,
+      "f_nominal_MHz": 1.0206703607750247,
+      "f_fab_mean_MHz": 1.000920609152463,
+      "rel_spread_pct": 0.960066544091991,
+      "yield_pct": 88.37890625,
+      "n_failed": 0
+    }
+  ],
+  "exhaustive": {
+    "best_pct": 89.0625,
+    "ours_pct": 87.5,
+    "rank": 2
+  },
+  "capability": [
+    {
+      "design": "M1 nominal (literature)",
+      "Cp": 0.13456852999998173,
+      "Cpk": -0.6085212358900315,
+      "yield": 0.0341796875,
+      "ppm_defective": 965820.3125,
+      "hard_failures": 0,
+      "mean_MHz": 0.9171697388063043,
+      "sigma_pct": 4.051135588221683,
+      "centering_offset_pct": -8.283026119369572
+    },
+    {
+      "design": "M2 bias-compensated (industry)",
+      "Cp": 0.3280540009477556,
+      "Cpk": 0.32688537040935955,
+      "yield": 0.681640625,
+      "ppm_defective": 318359.375,
+      "hard_failures": 0,
+      "mean_MHz": 0.9999465653275823,
+      "sigma_pct": 1.5242207603605702,
+      "centering_offset_pct": -0.005343467241770122
+    },
+    {
+      "design": "M3a yield-aware, surrogate only",
+      "Cp": 0.4848559074798143,
+      "Cpk": 0.20562931361553774,
+      "yield": 0.71484375,
+      "ppm_defective": 285156.25,
+      "hard_failures": 0,
+      "mean_MHz": 1.0086384405002604,
+      "sigma_pct": 1.0224022516347069,
+      "centering_offset_pct": 0.863844050026033
+    },
+    {
+      "design": "M3 yield-aware, screen+verify (ours)",
+      "Cp": 0.5203589822019051,
+      "Cpk": 0.4868223828582795,
+      "yield": 0.8837890625,
+      "ppm_defective": 116210.9375,
+      "hard_failures": 0,
+      "mean_MHz": 1.0009667345185926,
+      "sigma_pct": 0.9599471070211896,
+      "centering_offset_pct": 0.09667345185927115
+    }
+  ],
+  "sobol": {
+    "M2 bias-compensated (industry)": {
+      "delta": [
+        0.0602770089661753,
+        0.07130193038856017
+      ],
+      "alpha": [
+        0.3579523887091462,
+        0.3558842460755524
+      ],
+      "dh": [
+        0.006703370277573035,
+        0.00017248662795550816
+      ],
+      "dL": [
+        0.023734875467186507,
+        0.023994100013282185
+      ],
+      "sigma": [
+        0.5201447276334259,
+        0.4643296521376639
+      ],
+      "dE": [
+        0.05145184953415748,
+        0.0845908218458834
+      ],
+      "variance": 4.3985695388773656e-05
+    },
+    "M3 yield-aware, screen+verify (ours)": {
+      "delta": [
+        0.06209026307425019,
+        0.08049390078582543
+      ],
+      "alpha": [
+        0.13974090280121204,
+        0.14347906094327526
+      ],
+      "dh": [
+        0.010853411425143221,
+        0.0001927971465068169
+      ],
+      "dL": [
+        0.03958963842841465,
+        0.04050501227431191
+      ],
+      "sigma": [
+        0.5883966653003001,
+        0.5223062246882834
+      ],
+      "dE": [
+        0.1337152846848956,
+        0.21310965702841903
+      ],
+      "variance": 1.744446951989333e-05
+    }
+  },
+  "tolerance_allocation": {
+    "0.95": {
+      "achievable": true,
+      "scale": 0.7954458683729171,
+      "yield_achieved": 0.9501953125,
+      "per_parameter": {
+        "delta": {
+          "sigma_now": 1.5e-08,
+          "sigma_required": 1.1931688025593756e-08
+        },
+        "alpha": {
+          "sigma_now": 0.002617993877991494,
+          "sigma_required": 0.0020824724136739247
+        },
+        "dh": {
+          "sigma_now": 2.5e-07,
+          "sigma_required": 1.9886146709322926e-07
+        },
+        "dL": {
+          "sigma_now": 3e-07,
+          "sigma_required": 2.3863376051187513e-07
+        },
+        "sigma": {
+          "sigma_now": 10000000.0,
+          "sigma_required": 7954458.683729171
+        },
+        "dE": {
+          "sigma_now": 1500000000.0,
+          "sigma_required": 1193168802.5593755
+        }
+      }
+    },
+    "0.99": {
+      "achievable": true,
+      "scale": 0.5908508807420729,
+      "yield_achieved": 0.990234375,
+      "per_parameter": {
+        "delta": {
+          "sigma_now": 1.5e-08,
+          "sigma_required": 8.862763211131094e-09
+        },
+        "alpha": {
+          "sigma_now": 0.002617993877991494,
+          "sigma_required": 0.0015468439885886294
+        },
+        "dh": {
+          "sigma_now": 2.5e-07,
+          "sigma_required": 1.4771272018551823e-07
+        },
+        "dL": {
+          "sigma_now": 3e-07,
+          "sigma_required": 1.7725526422262187e-07
+        },
+        "sigma": {
+          "sigma_now": 10000000.0,
+          "sigma_required": 5908508.80742073
+        },
+        "dE": {
+          "sigma_now": 1500000000.0,
+          "sigma_required": 886276321.1131094
+        }
+      }
+    }
+  },
+  "assumption_robustness": {
+    "variants": 13,
+    "wins": 13,
+    "margin_min_pp": 15.8203125,
+    "margin_max_pp": 30.95703125
+  },
+  "fem": {
+    "selected": [
+      {
+        "design": "M1 nominal (literature)",
+        "slenderness": 53.43300330033004,
+        "f_rom_kHz": 1011.9588786093216,
+        "f_fem_kHz": 1022.2671201698872,
+        "err_pct": -1.0083706457126942
+      },
+      {
+        "design": "M2 bias-compensated",
+        "slenderness": 33.36380400421496,
+        "f_rom_kHz": 1035.898828792515,
+        "f_fem_kHz": 1042.9361466991722,
+        "err_pct": -0.6747601882368259
+      },
+      {
+        "design": "M3 yield-aware (ours)",
+        "slenderness": 27.70108258029883,
+        "f_rom_kHz": 1020.7183658492296,
+        "f_fem_kHz": 1022.5906660181358,
+        "err_pct": -0.1830938058721631
+      }
+    ],
+    "err_spread_pp": 0.8252768398405311
+  },
+  "tolerance_sweep": {
+    "tols": [
+      0.005,
+      0.01,
+      0.015,
+      0.02,
+      0.03
+    ],
+    "yields": [
+      [
+        0.0078125,
+        0.021484375,
+        0.033203125,
+        0.041015625,
+        0.06640625
+      ],
+      [
+        0.2578125,
+        0.470703125,
+        0.669921875,
+        0.822265625,
+        0.94921875
+      ],
+      [
+        0.28125,
+        0.51953125,
+        0.712890625,
+        0.853515625,
+        0.978515625
+      ],
+      [
+        0.37890625,
+        0.6953125,
+        0.896484375,
+        0.962890625,
+        0.998046875
+      ]
+    ]
+  }
+}

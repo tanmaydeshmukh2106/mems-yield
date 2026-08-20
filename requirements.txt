@@ -1,0 +1,9 @@
+# Pinned to the versions the reported results were produced with.
+# Deliberately minimal: no deep-learning framework, no commercial FEM,
+# no COMSOL bindings. The full pipeline runs on CPU in a few minutes.
+numpy==2.2.6
+scipy==1.15.3
+pandas==2.3.0
+scikit-learn==1.7.0
+matplotlib==3.10.3
+scikit-fem==12.0.2
