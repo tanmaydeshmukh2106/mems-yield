@@ -333,7 +333,9 @@ def main():
     sob = rng_report.get("sobol", {})
     if sob:
         fg.sensitivity({k: {n: v[1] for n, v in d.items() if n != "variance"}
-                        for k, d in sob.items()}, OUT / "fig6_sensitivity.png")
+                        for k, d in sob.items()},
+                       {k: d["variance"] for k, d in sob.items()},
+                       OUT / "fig6_sensitivity.png")
     fg.capability_chart(cap_rows, OUT / "fig7_capability.png")
     fslen = OUT / "fem_slenderness.csv"
     if fslen.exists():

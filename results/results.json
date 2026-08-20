@@ -61,7 +61,7 @@
   "dataset": {
     "n_designs": 22773,
     "n_evals": 1457472,
-    "seconds": 2.99
+    "seconds": 3.79
   },
   "surrogate": {
     "L1_own_task_mape_pct": 2.153888635284369,
@@ -75,7 +75,7 @@
     "yield_mae_pp_gbt": 3.6465437577724793,
     "yield_r_mlp_viable": 0.9541369991231355
   },
-  "speedup_vs_mc": 63.00135318472824,
+  "speedup_vs_mc": 100.9716675748705,
   "conformal": [
     {
       "target": 0.8,

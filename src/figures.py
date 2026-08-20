@@ -109,27 +109,50 @@ def tolerance_sweep(tols, yields, labels, out):
     plt.close(fig)
 
 
-def sensitivity(rows_by_design, out):
-    """Which process parameter is costing the yield -- stacked total-effect."""
+def sensitivity(rows_by_design, variances, out):
+    """Which process parameter is costing the yield.
+
+    Plotted as ABSOLUTE variance contribution, not share. Normalising each bar
+    to 100 % would hide the headline -- that the yield-aware design carries 2.5x
+    less total frequency variance -- and make the two designs look equally bad.
+    Bar length is therefore total spread; composition is the attribution.
+
+    Variance of log10 f is converted to variance of RELATIVE frequency in
+    percent-squared, so the square root of a bar length is the familiar
+    percentage spread.
+    """
     label = {"delta": "lateral etch bias", "alpha": "sidewall taper",
              "dh": "SOI thickness", "dL": "anchor undercut",
              "sigma": "residual stress", "dE": "Young's modulus"}
     names = list(label)
     colors = ["#c0392b", "#e67e22", "#f1c40f", "#27ae60", "#1f6f8b", "#8e44ad"]
+    k = (100.0 * np.log(10.0)) ** 2          # var(log10 f) -> var(rel. f) in %^2
 
     designs = list(rows_by_design)
-    fig, ax = plt.subplots(figsize=(6.6, 3.4))
+    short = [d.split("(")[0].strip() for d in designs]
+
+    fig, ax = plt.subplots(figsize=(7.0, 3.6))
     bottom = np.zeros(len(designs))
     for nm, c in zip(names, colors):
-        vals = np.array([rows_by_design[d].get(nm, 0.0) for d in designs]) * 100
-        ax.barh(designs, vals, left=bottom, color=c, label=label[nm],
+        vals = np.array([rows_by_design[d].get(nm, 0.0) * variances[d] * k
+                         for d in designs])
+        ax.barh(short, vals, left=bottom, color=c, label=label[nm],
                 edgecolor="white", linewidth=0.6)
         bottom += vals
-    ax.set_xlabel("share of frequency variance (total-effect Sobol index, %)")
-    ax.set_title("Which process parameter is costing the yield", loc="left")
-    ax.legend(frameon=False, fontsize=7.5, ncol=3, loc="lower right")
+
+    for y, tot in enumerate(bottom):
+        ax.text(tot * 1.02, y, f"  total spread {np.sqrt(tot):.2f} %",
+                va="center", fontsize=8)
+
+    ax.set_xlim(0, bottom.max() * 1.42)
+    ax.set_xlabel("contribution to frequency variance  (%$^2$ of relative frequency)")
+    ax.set_title("Which process parameter is costing the yield\n"
+                 "Bar length is total variance; the yield-aware design carries less of it",
+                 loc="left", fontsize=9.5)
+    ax.legend(frameon=False, fontsize=7.5, ncol=3,
+              loc="upper center", bbox_to_anchor=(0.5, -0.28))
     ax.grid(axis="y", visible=False)
-    fig.savefig(out)
+    fig.savefig(out, bbox_inches="tight")
     plt.close(fig)
 
 
