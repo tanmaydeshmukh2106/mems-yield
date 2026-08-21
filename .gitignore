@@ -9,3 +9,5 @@ venv/
 # making it more reproducible.
 results/dataset.csv
 notebooks/executed.ipynb
+notebooks/_*.py
+notebooks/_*.ipynb
