@@ -118,11 +118,18 @@ Three prediction levels, so the baseline is **steelmanned rather than strawmanne
 rather than the frequency. The closed-form nominal frequency is free, so subtracting it costs
 nothing and removes three decades of dynamic range, leaving a smooth target of order 10⁻².
 
-Architecture is deliberately plain — a 3×128 ReLU MLP (scikit-learn), inputs standardised by
-pipeline, targets standardised internally — so the contribution is legible as the **formulation,
-not architecture tuning**. A per-target gradient-boosting model is trained as a structural
-control. Split: 60 % train / 20 % calibration / 20 % test, disjoint and seeded; the calibration
-split is never seen during fitting, which is what makes the conformal guarantee valid.
+**Inputs** (all models, 5 features, standardised): log₁₀*L*, log₁₀*w*, log₁₀*h*, log₁₀*g*, *V*.
+**L3 outputs** (3, standardised internally): residual log-shift, log₁₀ spread, logit yield.
+**Network**: 3 × 128 ReLU MLP (scikit-learn `MLPRegressor`), Adam, lr 10⁻³, ≤400 epochs, early
+stopping with patience 20 on a 10 % internal validation split. **Training**: 13,663 designs,
+≈60 s on CPU for all three models. A per-target `HistGradientBoostingRegressor` (400 iterations,
+lr 0.08) is trained as a structural control from a different model family.
+
+The architecture is deliberately plain so the contribution is legible as the **formulation, not
+architecture tuning** — no width, depth or learning-rate search was performed. Split:
+60 % train / 20 % calibration / 20 % test, disjoint and seeded; the calibration split is never
+seen during fitting, which is what makes the conformal coverage guarantee valid rather than
+merely plausible.
 
 ## 5 · Results
 

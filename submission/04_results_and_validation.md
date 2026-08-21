@@ -94,6 +94,61 @@ the result is not an artefact of one architecture.
 *Predicted versus true yield on held-out designs. The surrogate replaces a 64-sample Monte Carlo
 with a single forward pass, 91× faster.*
 
+## 3b · Model architecture and training, in full
+
+Everything needed to reproduce the models exactly. All values are the defaults in
+`src/surrogate.py`; no hyperparameter search was performed, deliberately, so that the
+contribution reads as the target formulation rather than architecture tuning.
+
+| | L1 nominal *(baseline)* | **L3 variation-aware *(ours)*** | GB control |
+|:--|:--|:--|:--|
+| Estimator | `MLPRegressor` | `MLPRegressor` | `HistGradientBoostingRegressor` |
+| Hidden layers | 128 – 128 – 128 | 128 – 128 – 128 | — (400 boosting iterations) |
+| Activation | ReLU | ReLU | — |
+| Optimiser | Adam | Adam | gradient boosting, lr 0.08 |
+| Learning rate | 10⁻³ | 10⁻³ | 0.08 |
+| Max epochs | 400 | 400 | 400 iterations |
+| Early stopping | patience 20, 10 % internal validation | patience 20, 10 % internal validation | — |
+| Inputs | 5 | 5 | 5 |
+| Outputs | 1 | **3** | 3 (one model per target) |
+| Input scaling | `StandardScaler` in pipeline | `StandardScaler` in pipeline | none needed (trees) |
+| Output scaling | none | standardised internally | none |
+| Random seed | 0 | 0 | 0 |
+
+**Input features** (identical for all three models):
+
+| # | Feature | Why this transform |
+|--:|:--|:--|
+| 1 | log₁₀ *L* (length) | *f₀ ∝ w/L²* is multiplicative, so log space linearises the target |
+| 2 | log₁₀ *w* (width) | as above; *w* is also the vibration direction |
+| 3 | log₁₀ *h* (device-layer thickness) | enters through sidewall taper and electrostatic area |
+| 4 | log₁₀ *g* (capacitive gap) | enters through the electrostatic softening term |
+| 5 | *V* (DC bias) | linear — it does not span decades |
+
+**L3 output targets:**
+
+| # | Target | Definition | Why this form |
+|--:|:--|:--|:--|
+| 1 | residual log-shift | log₁₀(mean fabricated *f*) − log₁₀(nominal *f*) | removes three decades of dynamic range against a free closed-form prior; **error 7.71 % → 0.43 %** |
+| 2 | log spread | log₁₀ of the base-10 log standard deviation | keeps a positive quantity unbounded |
+| 3 | logit yield | log(*y*/(1−*y*)), *y* clipped to [10⁻³, 1−10⁻³] | yield lives in [0,1]; the logit is unbounded and better conditioned |
+
+**Data split** — 22,773 designs, disjoint and seeded:
+
+| Split | Designs | Purpose |
+|:--|--:|:--|
+| Train | 13,663 (60 %) | fitting only |
+| **Calibration** | 4,554 (20 %) | **conformal quantile only — never seen during fitting** |
+| Test | 4,556 (20 %) | all reported metrics |
+
+The train/calibration disjointness is not a stylistic choice: exchangeability between the
+calibration and test splits is precisely the assumption that makes the conformal coverage
+guarantee hold. Fitting on the calibration split would silently void it.
+
+**Training cost:** ≈60 s on a laptop CPU for all three models. No GPU is used or required.
+
+---
+
 ## 4 · Calibrated uncertainty
 
 Split conformal prediction gives finite-sample, distribution-free coverage guarantees — no
