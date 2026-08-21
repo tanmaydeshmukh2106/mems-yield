@@ -42,9 +42,15 @@ body {
 
 h1 {
   font-family: "Helvetica Neue", Arial, sans-serif;
-  font-size: 17pt; line-height: 1.2;
-  margin: 0 0 2mm 0; letter-spacing: -0.2px;
+  font-size: 17pt; line-height: 1.22;
+  margin: 0 0 4.5mm 0; letter-spacing: -0.25px;
   color: #0b0d10;
+}
+
+/* the credential block sitting directly under the title */
+h1 + p {
+  font-size: 8.4pt; line-height: 1.65; color: #4a5158;
+  text-align: left; margin: 0 0 7mm 0;
 }
 h2 {
   font-family: "Helvetica Neue", Arial, sans-serif;
@@ -63,9 +69,6 @@ p { margin: 0 0 2.2mm 0; text-align: justify; }
 
 strong { color: #000; font-weight: 700; }
 em { color: #2a2f36; }
-
-/* subtitle block directly under the title */
-h1 + p { font-size: 10pt; color: #3a4048; text-align: left; margin-bottom: 1mm; }
 
 table {
   border-collapse: collapse;
@@ -144,38 +147,37 @@ HTML_SHELL = """<!doctype html>
 
 # One-page documents are legitimately set tighter than multi-page ones.
 COMPACT = """
-@page { size: A4; margin: 9mm 10mm 8mm 10mm; }
-body { font-size: 7.1pt; line-height: 1.19; max-width: 196mm; }
-h1 { font-size: 14.5pt; margin-bottom: 1.4mm; }
-h1 + p { font-size: 8.8pt; }
-h2 { font-size: 9.6pt; margin: 3.4mm 0 1.4mm 0; }
-p { margin: 0 0 1.5mm 0; }
-table { margin: 1.6mm 0 2.2mm 0; font-size: 7.9pt; }
-th { font-size: 7.3pt; padding: 1.1mm 1.6mm; }
-td { padding: 0.95mm 1.6mm; }
-blockquote { margin: 2mm 0; padding: 1.6mm 3.2mm; }
-pre { font-size: 5.5pt; line-height: 1.18; padding: 1.4mm 2mm; margin: 1.6mm 0; }
-hr { margin: 3mm 0; }
-li { margin-bottom: 0.7mm; }
+@page { size: A4; margin: 8mm 10mm 7mm 10mm; }
+body { font-size: 7.00pt; line-height: 1.13; max-width: 196mm; }
+h1 { font-size: 13pt; line-height: 1.15; margin: 0 0 2.6mm 0; }
+h1 + p { font-size: 7.6pt; line-height: 1.45; margin: 0 0 3.6mm 0; }
+h2 { font-size: 9pt; margin: 2.6mm 0 1.0mm 0; padding-bottom: 0.7mm; }
+p { margin: 0 0 0.9mm 0; }
+table { margin: 1.2mm 0 1.6mm 0; font-size: 7.3pt; }
+th { font-size: 6.8pt; padding: 0.75mm 1.4mm; }
+td { padding: 0.6mm 1.4mm; }
+pre { font-size: 5.6pt; line-height: 1.16; padding: 1.1mm 1.8mm; margin: 1.2mm 0; }
+blockquote { margin: 1.3mm 0; padding: 1.1mm 2.6mm; }
+li { margin-bottom: 0.5mm; }
 """
 
 
 REPORT = """
 @page { size: A4; margin: 10mm 11mm 9mm 11mm; }
-body { font-size: 7.3pt; line-height: 1.20; max-width: 196mm; }
-h1 { font-size: 14pt; margin-bottom: 1.4mm; }
-h1 + p { font-size: 8.8pt; }
-h2 { font-size: 9.3pt; margin: 3.2mm 0 1.3mm 0; }
-h3 { font-size: 8.6pt; margin: 2.3mm 0 1.0mm 0; }
-p { margin: 0 0 1.5mm 0; }
-table { margin: 1.6mm 0 2.1mm 0; font-size: 7.6pt; }
-th { font-size: 7.0pt; padding: 0.95mm 1.5mm; }
-td { padding: 0.85mm 1.5mm; }
-pre { font-size: 5.9pt; line-height: 1.2; padding: 1.5mm 2mm; margin: 1.8mm 0; }
-blockquote { margin: 2mm 0; padding: 1.6mm 3.2mm; }
-hr { margin: 3mm 0; }
-ul, ol { margin: 0 0 1.7mm 0; }
-li { margin-bottom: 0.7mm; }
+/* long tables may flow across a page break rather than jumping whole */
+table, tr, tbody { page-break-inside: auto; break-inside: auto; }
+body { font-size: 7.35pt; line-height: 1.23; max-width: 190mm; }
+h1 { font-size: 14pt; line-height: 1.18; margin: 0 0 3mm 0; }
+h1 + p { font-size: 8pt; line-height: 1.5; margin: 0 0 4.5mm 0; }
+h2 { font-size: 9.6pt; margin: 5.4mm 0 1.6mm 0; padding-bottom: 0.8mm; }
+h3 { font-size: 8.6pt; margin: 2.6mm 0 1.1mm 0; }
+p { margin: 0 0 3.60mm 0; }
+table { margin: 3.3mm 0 3.9mm 0; font-size: 7.6pt; }
+th { font-size: 7pt; padding: 1.05mm 1.5mm; }
+td { padding: 0.9mm 1.5mm; }
+pre { font-size: 6.1pt; line-height: 1.22; padding: 1.8mm 2.4mm; margin: 2.4mm 0; }
+blockquote { margin: 2.4mm 0; padding: 1.6mm 3.2mm; }
+li { margin-bottom: 0.8mm; }
 """
 
 
@@ -202,8 +204,9 @@ def embed_images(html: str, base: pathlib.Path) -> str:
 
 
 RESULTS = """
+table, tr, pre { page-break-inside: auto; break-inside: auto; }
 @page { size: A4; margin: 11mm 12mm 10mm 12mm; }
-body { font-size: 8.4pt; line-height: 1.27; max-width: 186mm; }
+body { font-size: 7.50pt; line-height: 1.27; max-width: 186mm; }
 h1 { font-size: 14pt; margin-bottom: 1.4mm; }
 h1 + p { font-size: 8.6pt; }
 h2 { font-size: 9.6pt; margin: 3.6mm 0 1.5mm 0; }
