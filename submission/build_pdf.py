@@ -201,12 +201,32 @@ def embed_images(html: str, base: pathlib.Path) -> str:
     return re.sub(r'<img[^>]*src="([^"]+)"', repl, html)
 
 
+RESULTS = """
+@page { size: A4; margin: 11mm 12mm 10mm 12mm; }
+body { font-size: 8.4pt; line-height: 1.27; max-width: 186mm; }
+h1 { font-size: 14pt; margin-bottom: 1.4mm; }
+h1 + p { font-size: 8.6pt; }
+h2 { font-size: 9.6pt; margin: 3.6mm 0 1.5mm 0; }
+p { margin: 0 0 1.6mm 0; }
+table { margin: 1.8mm 0 2.4mm 0; font-size: 7.7pt; }
+th { font-size: 7.1pt; padding: 1.0mm 1.5mm; }
+td { padding: 0.9mm 1.5mm; }
+pre { font-size: 7.0pt; line-height: 1.25; padding: 1.8mm 2.4mm; margin: 2mm 0; }
+img { max-height: 58mm; width: auto; margin: 2mm auto 0.8mm auto; }
+p em:only-child { font-size: 7.2pt; margin-bottom: 2.5mm; }
+blockquote { margin: 2mm 0; padding: 1.6mm 3.2mm; }
+li { margin-bottom: 0.7mm; }
+"""
+
+
 def convert(md_path: pathlib.Path) -> pathlib.Path:
     text = md_path.read_text(encoding="utf-8")
     if "pitch" in md_path.name:
         css = CSS + COMPACT
     elif "technical_report" in md_path.name:
         css = CSS + REPORT
+    elif "results_and_validation" in md_path.name:
+        css = CSS + RESULTS
     else:
         css = CSS
     html = markdown.markdown(
