@@ -3,10 +3,12 @@
 ### Variation-aware, uncertainty-calibrated surrogate models for MEMS resonator design
 
 **2nd International IEEE EDS MEMS Student Challenge (ISMC 2026)**
-Track 2 — AI for MEMS · sub-track: *data-driven process & yield optimization*
+Track 2 — AI for MEMS · sub-track: *data-driven process & yield optimization* (primary);
+*AI-accelerated surrogate simulation* and *open datasets, benchmarks & tools* (secondary)
 
-Tanmay Deshmukh, Vellore Institute of Technology, Vellore
-Faculty mentor: Dr. Rajan Kumar Pandey, Professor, Micro & Nanoelectronics, SENSE, VIT Vellore
+Tanmay Deshmukh (24BVD0091), Vellore Institute of Technology, Vellore
+Faculty mentor: Dr. Rajan Kumar Pandey, Professor, Micro & Nanoelectronics, SENSE, VIT Vellore —
+IEEE Senior Member, no. 90887906
 
 ---
 
