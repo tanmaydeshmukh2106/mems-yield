@@ -43,16 +43,43 @@ cannot be proven and we invite correction. **No quantitative result depends on t
 ## 2 · Methodology
 
 ```
-  DESIGN SPACE (5-D Sobol, log-scaled) ──┐  ┌── PROCESS SPACE (6 perturbations, QMC)
-                                          ▼  ▼
-   REDUCED-ORDER PHYSICS  ~3×10⁵ eval/s ── Euler–Bernoulli → axial stress →
-                                           electrostatic softening at deflected equilibrium
-   QMC MONTE CARLO ───────────────────── 64 as-fabricated copies per design, common random numbers
-   GROUND TRUTH ──────────────────────── mean f · spread · yield   (22,773 × 64 = 1.46 M in ≈5 s)
-   SURROGATE (C1,C4) ─────────────────── → [residual shift, log spread, logit yield]  91× faster
-   CONFORMAL CALIBRATION (C3) ────────── distribution-free coverage guarantee
-   YIELD-AWARE SEARCH (C2) ───────────── screen 115,998 → shortlist 64 → exact MC verify
-   PROCESS ANALYSIS (C5) ─────────────── Sobol attribution · Cpk/ppm · tolerance allocation
+   DESIGN SPACE                                    PROCESS SPACE
+   L · w · h · g · V                               6 fabrication perturbations
+   Sobol, log-scaled, + focus stratum              etch bias · taper · thickness
+            │                                      undercut · stress · modulus
+            └──────────────────┬───────────────────────────┘
+                               ▼
+   ┌───────────────────────────────────────────┐
+   │ REDUCED-ORDER PHYSICS      ~3×10⁵ eval/s  │  Euler–Bernoulli
+   │ src/physics.py                            │  → axial residual stress
+   └───────────────────────────┬───────────────┘  → electrostatic softening at
+                               ▼                     the deflected equilibrium
+   ┌───────────────────────────────────────────┐
+   │ QMC MONTE CARLO                           │  64 as-fabricated copies per
+   │ src/variation.py                          │  design, common random numbers
+   └───────────────────────────┬───────────────┘
+                               ▼
+        GROUND TRUTH:  mean f · spread · yield     22,773 × 64 = 1.46 M in ≈5 s
+                               ▼
+   ┌───────────────────────────────────────────┐
+   │ SURROGATE                    (C1, C4)     │  → [residual shift, log spread,
+   │ src/surrogate.py                          │     logit yield]   91× faster
+   └───────────────────────────┬───────────────┘
+                               ▼
+   ┌───────────────────────────────────────────┐
+   │ CONFORMAL CALIBRATION        (C3)         │  distribution-free coverage
+   │ src/conformal.py                          │  guarantee
+   └───────────────────────────┬───────────────┘
+                               ▼
+   ┌───────────────────────────────────────────┐
+   │ YIELD-AWARE SEARCH           (C2)         │  screen 115,998 → shortlist 64
+   │ src/design.py                             │  → exact Monte-Carlo verify
+   └───────────────────────────┬───────────────┘
+                               ▼
+   ┌───────────────────────────────────────────┐
+   │ PROCESS ANALYSIS             (C5)         │  Sobol · Cpk/ppm · tolerance
+   │ src/analysis.py                           │  allocation
+   └───────────────────────────────────────────┘
 ```
 
 **Device.** Clamped–clamped in-plane flexural beam resonator on SOI. The model chain is kept

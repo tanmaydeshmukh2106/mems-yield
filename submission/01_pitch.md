@@ -9,7 +9,7 @@ Code & data: `github.com/tanmaydeshmukh2106/mems-yield`
 
 ---
 
-## Problem
+## 1 · Problem statement
 
 Every AI surrogate for MEMS published to date predicts what a device would do **if it were
 fabricated perfectly**: sweep a finite-element (FEM) model over nominal geometry, train a network, report a 10³–10⁵×
@@ -22,10 +22,10 @@ nominal surrogate climbs to the peak of the nominal landscape — which is also 
 *maximum sensitivity* to dimensional error. It prefers the knife edge to the plateau by
 construction, because variation was never represented.
 
-## AI approach
+## 2 · The AI approach
 
-We train a surrogate to predict the **distribution** of as-fabricated performance — mean, spread
-and yield — from nominal geometry alone.
+We train a surrogate to predict the **distribution** of as-fabricated performance — mean, spread,
+yield — from nominal geometry alone.
 
 > **The surrogate does not replace the FEM solve. It replaces the Monte Carlo.**
 
@@ -34,11 +34,19 @@ dimensions — a Monte Carlo sweep — and looking at the spread of what comes o
 returns those same statistics in a single forward pass, **91× faster** — which is what makes
 yield-aware search tractable inside an optimiser loop, and means the speedup claim holds whether
 the underlying physics is analytical or FEM. **Physics-residual learning** (predicting the shift
-from the closed-form prior, not the frequency) cut error **7.71 % → 0.43 %**. **Split conformal
-prediction** — a calibration step that converts point predictions into intervals with a
-*guaranteed* hit rate — delivers what it promises: 90 % target, 90.6 % measured.
+from the closed-form prior, not the frequency) cut error **7.71 % → 0.43 %**.
 
-## Novelty
+```
+  design ──► reduced-order physics ──► 64 as-fabricated copies (QMC) ──► mean·spread·YIELD
+                                     the surrogate predicts this map in ONE pass, 91× faster
+                                                         │
+  then:  screen 115,998 candidates ──► shortlist 64 ──► exact verify ──► chosen design
+```
+
+**Split conformal prediction** — a calibration step converting point predictions into intervals
+with a *guaranteed* hit rate — delivers what it promises: 90 % target, 90.6 % measured.
+
+## 3 · Novelty
 
 Variation-aware design is mature in analog and photonic IC design; conformal prediction is
 active in scientific ML. **We found no application of either to MEMS**, where variation is larger
@@ -55,10 +63,10 @@ into MEMS and what it reveals. Four separable contributions, each reproduced by 
 *Basis:* these are the outcome of an August 2026 literature search, stated as *to our knowledge*
 rather than established priority. **No quantitative result depends on them.**
 
-## Results
+## 4 · Impact on MEMS
 
-1 MHz clamped–clamped SOI beam, ±1.5 % spec. All methods scored by one referee: a fresh
-1024-sample Monte Carlo on a **seed none of them saw**.
+**The design decision changes.** A 1 MHz clamped–clamped SOI beam, ±1.5 % spec band; all methods
+scored by the same referee — a fresh 1024-sample Monte Carlo on a **seed none of them saw**:
 
 | Design method | **Yield** | Cpk | ppm defective |
 |:--|--:|--:|--:|
@@ -66,10 +74,10 @@ rather than established priority. **No quantitative result depends on them.**
 | Bias-compensated — *industry practice* | **68.2 %** | 0.33 | 318,359 |
 | **Variation-aware — ours** | **88.4 %** | **0.49** | **116,211** |
 
-The decisive comparison is against **industry practice**, not the literature: offsetting the mask
-for known etch bias is what a competent designer already does, and centres the distribution
-correctly. It still loses by 20 points, because it is blind to *sensitivity*. Exhaustive Monte
-Carlo over all 115,998 candidates ranks our pick **2nd**, at **1,812× fewer evaluations**.
+The decisive comparison is **industry practice**, not the literature: offsetting the mask for known
+etch bias is what a competent designer already does and centres the distribution correctly. It
+still loses by 20 points, being blind to *sensitivity*. Exhaustive Monte Carlo over all 115,998
+candidates ranks our pick **2nd**, at **1,812× fewer evaluations**.
 
 **Validation, three layers.** *Measured silicon* — from published geometry alone, Nguyen's
 canonical 100 MHz beam to **−0.23 %**; mean +4.66 % over three devices, consistently high, the
@@ -78,16 +86,16 @@ study shifts a 57 MHz device by ±2.6 MHz; ours gives **2.60 MHz**. *3D FEM* —
 across the three competing designs spans **0.83 pp** against an **85 pp** yield gap, so the result
 is not a modelling artefact. Scaling every process σ by 0.5× and 2×, **ours wins 13 of 13**.
 
-## Impact on MEMS
-
-The same machinery answers what a process engineer actually asks. Sobol variance attribution —
+**What it buys a process engineer.** The same machinery answers what a process engineer actually asks. Sobol variance attribution —
 apportioning the output scatter among the inputs — identifies **which** parameter costs the yield,
 and shows our optimiser suppressed the sidewall-taper contribution from 35.6 % to 14.3 % by
 choosing a wider beam on a thinner device layer, **rediscovering a fabrication strategy it was
 never told**. Inverting the problem gives an equipment specification: 99 % yield needs etch-bias σ
 tightened 15 → 8.9 nm. Results are reported in Cpk and ppm — manufacturing's own language.
 
-**Reproducibility.** Every number above can be checked from scratch in three minutes on a laptop:
+## 5 · Reproducibility
+
+ Every number above can be checked from scratch in three minutes on a laptop:
 `pip install -r requirements.txt && python run_all.py`. There is no dataset to download and none
 to distrust — it is *generated* from a fixed random seed, so the training data cannot have been
 curated to favour the result, and anyone re-running gets the identical 1.46 M samples. A one-click
