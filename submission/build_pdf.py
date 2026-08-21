@@ -148,17 +148,18 @@ HTML_SHELL = """<!doctype html>
 # One-page documents are legitimately set tighter than multi-page ones.
 COMPACT = """
 @page { size: A4; margin: 8mm 10mm 7mm 10mm; }
-body { font-size: 7.00pt; line-height: 1.13; max-width: 196mm; }
-h1 { font-size: 13pt; line-height: 1.15; margin: 0 0 2.6mm 0; }
-h1 + p { font-size: 7.6pt; line-height: 1.45; margin: 0 0 3.6mm 0; }
-h2 { font-size: 9pt; margin: 2.6mm 0 1.0mm 0; padding-bottom: 0.7mm; }
-p { margin: 0 0 0.9mm 0; }
-table { margin: 1.2mm 0 1.6mm 0; font-size: 7.3pt; }
-th { font-size: 6.8pt; padding: 0.75mm 1.4mm; }
-td { padding: 0.6mm 1.4mm; }
-pre { font-size: 5.6pt; line-height: 1.16; padding: 1.1mm 1.8mm; margin: 1.2mm 0; }
-blockquote { margin: 1.3mm 0; padding: 1.1mm 2.6mm; }
-li { margin-bottom: 0.5mm; }
+table, tr, tbody { page-break-inside: auto; break-inside: auto; }
+body { font-size: 7.00pt; line-height: 1.17; max-width: 196mm; }
+h1 { font-size: 13pt; line-height: 1.15; margin: 0 0 2.8mm 0; }
+h1 + p { font-size: 7.6pt; line-height: 1.52; margin: 0 0 4.2mm 0; }
+h2 { font-size: 9pt; margin: 3.9mm 0 1.3mm 0; padding-bottom: 0.7mm; }
+p { margin: 0 0 2.20mm 0; }
+table { margin: 2.0mm 0 2.5mm 0; font-size: 7.3pt; }
+th { font-size: 6.8pt; padding: 0.9mm 1.4mm; }
+td { padding: 0.75mm 1.4mm; }
+pre { font-size: 5.7pt; line-height: 1.18; padding: 1.4mm 2mm; margin: 2mm 0; }
+blockquote { margin: 2mm 0; padding: 1.4mm 2.8mm; }
+li { margin-bottom: 0.6mm; }
 """
 
 
