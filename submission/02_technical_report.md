@@ -10,8 +10,8 @@
 
 ## 1 · Positioning and contribution
 
-The AI-for-MEMS literature is dominated by one template: sweep a FEM model over nominal
-geometry, train a network, report a 10³–10⁵× speedup, optimise with it [1–3]. Every training
+The AI-for-MEMS literature is dominated by one template: sweep a finite-element (FEM) model over
+nominal geometry, train a network, report a 10³–10⁵× speedup, optimise with it [1–3]. Every training
 point assumes perfect fabrication, so the learned function is *f*(nominal geometry).
 
 Real SOI/DRIE processes introduce etch bias, sidewall taper, thickness tolerance, undercut and

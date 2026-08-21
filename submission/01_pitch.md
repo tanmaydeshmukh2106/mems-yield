@@ -12,7 +12,7 @@ Code & data: `github.com/tanmaydeshmukh2106/mems-yield`
 ## Problem
 
 Every AI surrogate for MEMS published to date predicts what a device would do **if it were
-fabricated perfectly**: sweep FEM over nominal geometry, train a network, report a 10³–10⁵×
+fabricated perfectly**: sweep a finite-element (FEM) model over nominal geometry, train a network, report a 10³–10⁵×
 speedup, optimise with it. Fabrication is never perfect — etch bias, sidewall taper, SOI
 thickness, undercut and residual stress all displace the device from what was drawn, and since
 *f₀ ∝ w/L²*, sub-micron error becomes percent-level frequency error.
