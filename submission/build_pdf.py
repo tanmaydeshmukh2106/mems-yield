@@ -205,21 +205,21 @@ def embed_images(html: str, base: pathlib.Path) -> str:
 
 
 RESULTS = """
-table, tr, pre { page-break-inside: auto; break-inside: auto; }
 @page { size: A4; margin: 11mm 12mm 10mm 12mm; }
-body { font-size: 7.50pt; line-height: 1.27; max-width: 186mm; }
-h1 { font-size: 14pt; margin-bottom: 1.4mm; }
-h1 + p { font-size: 8.6pt; }
-h2 { font-size: 9.6pt; margin: 3.6mm 0 1.5mm 0; }
-p { margin: 0 0 1.6mm 0; }
-table { margin: 1.8mm 0 2.4mm 0; font-size: 7.7pt; }
-th { font-size: 7.1pt; padding: 1.0mm 1.5mm; }
-td { padding: 0.9mm 1.5mm; }
-pre { font-size: 7.0pt; line-height: 1.25; padding: 1.8mm 2.4mm; margin: 2mm 0; }
-img { max-height: 58mm; width: auto; margin: 2mm auto 0.8mm auto; }
-p em:only-child { font-size: 7.2pt; margin-bottom: 2.5mm; }
-blockquote { margin: 2mm 0; padding: 1.6mm 3.2mm; }
-li { margin-bottom: 0.7mm; }
+table, tr, tbody, pre { page-break-inside: auto; break-inside: auto; }
+body { font-size: 7.50pt; line-height: 1.31; max-width: 186mm; }
+h1 { font-size: 14pt; line-height: 1.18; margin: 0 0 3.2mm 0; }
+h1 + p { font-size: 8.2pt; line-height: 1.55; margin: 0 0 5mm 0; }
+h2 { font-size: 9.8pt; margin: 5.0mm 0 1.8mm 0; padding-bottom: 0.9mm; }
+p { margin: 0 0 2.40mm 0; }
+table { margin: 2.8mm 0 3.4mm 0; font-size: 7.7pt; }
+th { font-size: 7.1pt; padding: 1.05mm 1.5mm; }
+td { padding: 0.95mm 1.5mm; }
+pre { font-size: 7.0pt; line-height: 1.26; padding: 2mm 2.6mm; margin: 2.6mm 0; }
+img { max-height: 50mm; width: auto; margin: 3.2mm auto 1.2mm auto; }
+p em:only-child { font-size: 7.3pt; margin-bottom: 3.4mm; }
+blockquote { margin: 2.4mm 0; padding: 1.7mm 3.2mm; }
+li { margin-bottom: 0.9mm; }
 """
 
 
