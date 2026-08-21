@@ -285,6 +285,35 @@ reviewer should attack, so it was attacked first: **every σ scaled 0.5× and 2�
 *The ordering also holds across every specification band tested, from ±0.5 % to ±3 %. The result
 is not an artefact of the chosen spec.*
 
+## 7b · The method avoids the electrostatically fragile regime
+
+A second instance of the same phenomenon as the sidewall-taper result: a robustness strategy
+the method was never told about.
+
+Two of the five design variables are electrical — DC bias *V* and capacitive gap *g* — and the
+model solves the electrostatic softening at the *statically deflected* equilibrium, with
+**pull-in** (the electromechanical snap-in instability) as a hard failure. Pull-in is an active
+constraint: it rejects **10.1 %** of all sampled designs as unbuildable.
+
+| Design | *V* | *V*<sub>pull-in</sub> | *V*/*V*<sub>pi</sub> | Electrostatic frequency shift |
+|:--|--:|--:|--:|--:|
+| M1 nominal | 35.8 V | 129.6 V | 0.28 | −1.175 % |
+| M2 bias-compensated | 5.9 V | 224.0 V | 0.03 | −0.010 % |
+| **M3 ours** | 16.9 V | 763.6 V | **0.02** | **−0.007 %** |
+
+Every selected design sits far below pull-in. That is not an accident of the design space —
+operating near pull-in is a yield killer, and the method found this without being told:
+
+| Bias on the M3 geometry | Fabricated spread |
+|:--|--:|
+| 16.9 V (the value chosen) | **0.955 %** |
+| 687 V (90 % of pull-in) | **2.487 %** |
+
+Driving the same geometry close to pull-in **more than doubles** the scatter, because the
+electrostatic force depends on the gap, which is itself uncertain. The yield-aware method
+therefore selects a low-bias operating point — the electromechanical analogue of its choice of a
+wider beam on a thinner device layer.
+
 ## 8 · Process-engineering outputs
 
 ### Which parameter is costing the yield

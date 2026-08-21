@@ -1,6 +1,6 @@
-# Designing MEMS for the Fab You Actually Have
+# Variation-Aware, Uncertainty-Calibrated Surrogate Models for MEMS Resonator Design
 
-**Variation-aware, uncertainty-calibrated surrogate models for MEMS resonator design**  
+**Yield-aware design selection under realistic process variation**  
 ISMC 2026 · **Track 2 — AI for MEMS** · sub-track: *data-driven process & yield optimization* (primary); *AI-accelerated surrogate simulation* and *open datasets, benchmarks & tools* (secondary)
 
 Tanmay Deshmukh, 24BVD0091, Vellore Institute of Technology, Vellore  
@@ -52,9 +52,8 @@ into MEMS and what it reveals. Four separable contributions, each reproduced by 
 | **N3** | **Calibrated uncertainty** on a MEMS surrogate — distribution-free coverage within 0.8 pp at every level; we found no prior MEMS surrogate reporting it |
 | **N4** | A **physics-residual** target formulation for MEMS surrogates — **18× accuracy gain** at zero additional cost |
 
-*Basis:* these are the outcome of an August 2026 literature search, stated as *to our
-knowledge* rather than established priority; a negative literature result cannot be proven
-and we invite correction. **No quantitative result depends on them being upheld.**
+*Basis:* these are the outcome of an August 2026 literature search, stated as *to our knowledge*
+rather than established priority. **No quantitative result depends on them.**
 
 ## Results
 
@@ -72,22 +71,21 @@ for known etch bias is what a competent designer already does, and centres the d
 correctly. It still loses by 20 points, because it is blind to *sensitivity*. Exhaustive Monte
 Carlo over all 115,998 candidates ranks our pick **2nd**, at **1,812× fewer evaluations**.
 
-**Validation, three independent layers.** *Measured silicon* — Nguyen's canonical 100 MHz beam
-to **−0.23 %** from published geometry alone; mean +4.66 % over three devices, consistently high,
-the signature of rigid-anchor Euler–Bernoulli. *The variation model itself* — a published ±0.1 µm
-edge-bias study shifts a 57 MHz device by ±2.6 MHz; ours gives **2.60 MHz**. *3D FEM*, in-repo and
-licence-free — ROM error across the three competing designs spans **0.83 pp** against an **85 pp**
-yield gap, so the result is not a modelling artefact. Scaling every process σ by 0.5× and 2× in
-turn, **ours wins 13 of 13 variants**.
+**Validation, three layers.** *Measured silicon* — from published geometry alone, Nguyen's
+canonical 100 MHz beam to **−0.23 %**; mean +4.66 % over three devices, consistently high, the
+signature of rigid-anchor Euler–Bernoulli. *The variation model* — a published ±0.1 µm edge-bias
+study shifts a 57 MHz device by ±2.6 MHz; ours gives **2.60 MHz**. *3D FEM* — reduced-order error
+across the three competing designs spans **0.83 pp** against an **85 pp** yield gap, so the result
+is not a modelling artefact. Scaling every process σ by 0.5× and 2×, **ours wins 13 of 13**.
 
 ## Impact on MEMS
 
-The same machinery answers what a process engineer actually asks. Sobol variance attribution — apportioning the output
-scatter among the input parameters — identifies **which** one costs the yield — and shows our optimiser suppressed the sidewall-taper
-contribution from 35.6 % to 14.3 % by choosing a wider beam on a thinner device layer,
-**rediscovering a fabrication strategy it was never told**. Inverting the problem gives an
-equipment specification: 99 % yield needs etch-bias σ tightened 15 → 8.9 nm. Results are reported
-in Cpk and ppm — the language manufacturing already uses.
+The same machinery answers what a process engineer actually asks. Sobol variance attribution —
+apportioning the output scatter among the inputs — identifies **which** parameter costs the yield,
+and shows our optimiser suppressed the sidewall-taper contribution from 35.6 % to 14.3 % by
+choosing a wider beam on a thinner device layer, **rediscovering a fabrication strategy it was
+never told**. Inverting the problem gives an equipment specification: 99 % yield needs etch-bias σ
+tightened 15 → 8.9 nm. Results are reported in Cpk and ppm — manufacturing's own language.
 
 **Reproducibility.** Every number above can be checked from scratch in three minutes on a laptop:
 `pip install -r requirements.txt && python run_all.py`. There is no dataset to download and none

@@ -35,33 +35,24 @@ demonstration that the transfer changes design decisions, not merely accuracy fi
 | **C4** | A physics-residual target formulation for MEMS surrogates: **7.71 % → 0.43 %** error, 18×, at zero additional cost. |
 | **C5** | A process-engineering layer — Sobol attribution, Cpk/ppm, tolerance allocation — not reported in the AI-for-MEMS surrogate work we surveyed. |
 
-**Basis for these claims.** Every statement of precedence here is the outcome of a
-literature search conducted in August 2026 over the AI-for-MEMS surrogate literature and
-the variation-aware IC-design literature, and is stated as *to our knowledge* rather than
-as established priority. A negative literature result cannot be proven, and we invite
-correction. **None of the quantitative results depend on these claims being upheld:** the
-yield, calibration, validation and robustness numbers stand whoever published first.
+*Basis:* every statement of precedence here is the outcome of an August 2026 literature search,
+stated as *to our knowledge* rather than established priority; a negative literature result
+cannot be proven and we invite correction. **No quantitative result depends on them.**
 
 
 ## 2 · Methodology
 
 ```
- DESIGN SPACE (5-D Sobol, log-scaled)  ─┐   ┌─  PROCESS SPACE (6 perturbations, QMC)
-                                        ▼   ▼
-   REDUCED-ORDER PHYSICS  ~3×10⁵ eval/s │ Euler–Bernoulli → axial stress →
-                                        │ electrostatic softening at deflected equilibrium
-                                        ▼
-   QMC MONTE CARLO  64 as-fabricated copies/design, common random numbers
-                                        ▼
-   GROUND TRUTH  mean f · spread · yield   │  22,773 × 64 = 1.46 M evaluations in ≈5 s
-                                        ▼
-   SURROGATE (C1,C4) → [residual shift, log spread, logit yield]   91× faster than the MC
-                                        ▼
-   CONFORMAL CALIBRATION (C3) → distribution-free coverage guarantee
-                                        ▼
-   YIELD-AWARE SEARCH (C2)  screen 115,998 → shortlist 64 → exact MC verify
-                                        ▼
-   PROCESS ANALYSIS (C5)  Sobol attribution · Cpk/ppm · tolerance allocation
+  DESIGN SPACE (5-D Sobol, log-scaled) ──┐  ┌── PROCESS SPACE (6 perturbations, QMC)
+                                          ▼  ▼
+   REDUCED-ORDER PHYSICS  ~3×10⁵ eval/s ── Euler–Bernoulli → axial stress →
+                                           electrostatic softening at deflected equilibrium
+   QMC MONTE CARLO ───────────────────── 64 as-fabricated copies per design, common random numbers
+   GROUND TRUTH ──────────────────────── mean f · spread · yield   (22,773 × 64 = 1.46 M in ≈5 s)
+   SURROGATE (C1,C4) ─────────────────── → [residual shift, log spread, logit yield]  91× faster
+   CONFORMAL CALIBRATION (C3) ────────── distribution-free coverage guarantee
+   YIELD-AWARE SEARCH (C2) ───────────── screen 115,998 → shortlist 64 → exact MC verify
+   PROCESS ANALYSIS (C5) ─────────────── Sobol attribution · Cpk/ppm · tolerance allocation
 ```
 
 **Device.** Clamped–clamped in-plane flexural beam resonator on SOI. The model chain is kept
@@ -101,11 +92,11 @@ gap widens by 2δ. Sidewall taper removes `h·tan α` from the effective mid-hei
 thickness into the width error.
 
 **Sampling decisions**, each for a stated reason: **Sobol** over Latin hypercube (better
-space-filling in 5-D, extensible); **log-space** for geometric variables since *f₀ ∝ w/L²* is
+space-filling in 5-D, extensible); **log-space** for the geometric variables since *f₀ ∝ w/L²* is
 multiplicative; **QMC** for the inner variation loop (~64 quasi-random ≈ ~500 pseudo-random);
-**common random numbers** across designs, so design-to-design *differences* — what the optimiser
-acts on — are not swamped by sampling noise; **stratified sampling**, screened on the nominal
-frequency only, so it leaks no information about variation, spread or yield.
+**common random numbers** across designs, so design-to-design differences are not swamped by
+sampling noise; and **stratified sampling** screened on nominal frequency only, so it leaks no
+information about variation, spread or yield.
 
 Result: **1.46 M physics evaluations in ≈5 s** (≈3×10⁵ /s, vectorised NumPy). The equivalent
 commercial-FEM sweep at 30 s/solve would take ≈1.4 years — the reduced-order model is a
@@ -129,18 +120,17 @@ weak one built to lose:
 rather than the frequency. The closed-form nominal frequency is free, so subtracting it costs
 nothing and removes three decades of dynamic range, leaving a smooth target of order 10⁻².
 
-**Inputs** (all models, 5 features, standardised): log₁₀*L*, log₁₀*w*, log₁₀*h*, log₁₀*g*, *V*.
-**L3 outputs** (3, standardised internally): residual log-shift, log₁₀ spread, logit yield.
-**Network**: 3 × 128 ReLU MLP (scikit-learn `MLPRegressor`), Adam, lr 10⁻³, ≤400 epochs, early
-stopping with patience 20 on a 10 % internal validation split. **Training**: 13,663 designs,
-≈60 s on CPU for all three models. A per-target `HistGradientBoostingRegressor` (400 iterations,
-lr 0.08) is trained as a structural control from a different model family.
+**Inputs** (all models, standardised): log₁₀*L*, log₁₀*w*, log₁₀*h*, log₁₀*g*, *V*. **L3 outputs**
+(standardised internally): residual log-shift, log₁₀ spread, logit yield. **Network**: 3 × 128 ReLU
+MLP (scikit-learn), Adam, lr 10⁻³, ≤400 epochs, early stopping patience 20 on a 10 % internal split.
+**Training**: 13,663 designs, ≈60 s on CPU for all three models. A per-target gradient-boosting
+model is trained as a structural control from a different model family. Full hyperparameter,
+feature and target tables are in the companion document.
 
-The architecture is deliberately plain so the contribution is legible as the **formulation, not
-architecture tuning** — no width, depth or learning-rate search was performed. Split:
-60 % train / 20 % calibration / 20 % test, disjoint and seeded; the calibration split is never
-seen during fitting, which is what makes the conformal coverage guarantee valid rather than
-merely plausible.
+The architecture is deliberately plain so the contribution reads as the **formulation, not
+architecture tuning** — no width, depth or learning-rate search was performed. Split 60 / 20 / 20,
+disjoint and seeded; the calibration split is never seen during fitting, which is what makes the
+conformal coverage guarantee valid rather than merely plausible.
 
 ## 5 · Results
 
@@ -199,85 +189,81 @@ confirms our selection ranks **2nd of 115,998** (87.5 % vs 89.1 % best achievabl
 
 ### 5.4 Process-engineering layer (C5)
 
-**Sobol variance attribution** apportions the total output scatter among the input parameters,
-answering *which* one is responsible. M3 carries **2.5× less total frequency variance**
-(4.40 → 1.74 × 10⁻⁵), and the attribution shows the mechanism: the sidewall-taper share falls
-from **35.6 % to 14.3 %**, because taper removes an absolute `h·tan α` from the width and a wider
-beam on a thinner layer dilutes it. *The optimiser rediscovered a fabrication strategy it was
-never told.*
-
-**Tolerance allocation** (inverse problem): 99 % yield requires the process tightened to 0.59×
-current σ — etch bias 15 → 8.9 nm, taper 0.15 → 0.09°. An equipment specification, not an
-abstract number.
+Sobol attribution shows **M3 carries 2.5× less total frequency variance** (4.40 → 1.74 × 10⁻⁵),
+and reveals the mechanism: the sidewall-taper share falls from **35.6 % to 14.3 %**, because taper
+removes an absolute `h·tan α` from the width and a wider beam on a thinner layer dilutes it —
+*a fabrication strategy the optimiser was never told*. It likewise selects a bias far below
+pull-in, where scatter would more than double. Inverting the problem yields an equipment
+specification: 99 % yield needs etch-bias σ tightened 15 → 8.9 nm. Full tables in the
+*Results & Validation* document.
 
 ## 6 · Validation
 
-**Measured silicon.** Given only the geometry the original authors report, no fitting: Nguyen
-1997 canonical 100 MHz beam **−0.23 %**; Lin et al. 2004 +6.42 %; Wang et al. 2000 free-free
-+7.79 %. Mean **+4.66 %**, *consistently high* — the expected signature of Euler–Bernoulli with
-rigid anchors. A single compliance factor k = 0.9566 brings median error to 3.11 %. **The
-conclusion is invariant to k**, since a constant multiplier rescales all designs identically and
-cancels from the yield comparison. Two further published devices with ambiguous width/thickness
-conventions (−31.6 %, +34.0 %, scattering in *both* directions) are reported and excluded, not
-hidden.
+### 6.1 Calibration against measured silicon
 
-**The variation model itself** — the layer most exposed to the objection that the noise was
-invented. A published process study reports ±0.1 µm edge bias shifting a 57 MHz device by
-±2.6 MHz (45,600 ppm); our model gives **2.60 MHz** at an implied linewidth of 2.19 µm. Stated
-precisely: this validates the functional form `df/f = dw/w`, not an independently reported
-geometry, because the source quotes a percentage rather than a linewidth. A 2025 wafer-level
-study of **460 devices on one SOI wafer** independently supports the thickness term [10].
+The model is given **only the geometry the original authors report** — no fitting, no tuning:
 
-**3D FEM**, in-repo and licence-free (scikit-fem, quadratic serendipity hexahedra). The threat
-addressed is specific: the methods select from different regions of the design box, so a
-slenderness-dependent error in the reduced-order model (ROM, our fast analytical physics) could
-bias the comparison.
+| Published device | Material | Measured *f* | Our model | Error | In fit |
+|:--|:--|--:|--:|--:|:-:|
+| Nguyen 1997, 100 MHz clamped–clamped beam | polysilicon | 100.0 MHz | 99.77 MHz | **−0.23 %** | yes |
+| Lin et al. 2004, clamped–clamped beam | polysilicon | 9.34 MHz | 9.94 MHz | +6.42 % | yes |
+| Wang et al. 2000, free–free beam | polysilicon | 92.0 MHz | 99.16 MHz | +7.79 % | yes |
 
-| Design | Slenderness | ROM | FEM | Error |
+Mean error over the three unambiguous devices is **+4.66 %**, *consistently high* — the signature
+of Euler–Bernoulli with rigid anchors, since real anchors flex and real devices resonate lower. A
+single compliance factor k = 0.9566 brings median error to 3.11 %. **The conclusion is invariant
+to k**: a constant multiplier rescales every design identically and cancels from the yield
+comparison. Two further published devices (Pourkamali 2003, single-crystal lateral beams) miss by +34.0 % and
+−31.6 % — *opposite* directions, the signature of an ambiguous width/thickness convention rather
+than a physics error. They are excluded from the fit and reported in full in the companion
+document and in `results/validation_published.csv`, not dropped.
+
+### 6.2 Calibration of the process-variation model
+
+More important than any frequency match, because the variation model is the part most exposed to
+the objection that the noise was invented:
+
+A published process study reports that ±0.1 µm of edge bias shifts a nominal 57 MHz device by
+**±2.6 MHz** (4.56 %); our model gives **2.60 MHz** (4.56 %). A separate wafer-level study of 460
+devices on one SOI wafer independently supports the thickness term.
+
+Stated precisely: this validates the *functional form* `df/f = dw/w`, not an independent geometry,
+since the source quotes a percentage rather than a linewidth.
+
+### 6.3 Cross-check against an independent simulator
+
+The reduced-order model (ROM) — our fast analytical physics — is one-dimensional, so we check it
+against a full 3D finite-element solve. The threat is specific: the three methods select designs
+from *different regions* of the design box, so a geometry-dependent ROM error could make part of
+the yield gap a modelling artefact. Run in-repo with scikit-fem, no commercial solver required:
+
+| Design | Slenderness *L/w* | ROM | 3D FEM | Error |
 |:--|--:|--:|--:|--:|
-| M1 | 53.4 | 1011.96 kHz | 1022.27 kHz | −1.01 % |
-| M2 | 33.4 | 1035.90 kHz | 1042.94 kHz | −0.68 % |
-| **M3** | 27.7 | 1020.72 kHz | 1022.59 kHz | **−0.18 %** |
+| M1 nominal | 53.4 | 1011.96 kHz | 1022.27 kHz | −1.01 % |
+| M2 bias-compensated | 33.4 | 1035.90 kHz | 1042.94 kHz | −0.68 % |
+| **M3 ours** | 27.7 | 1020.72 kHz | 1022.59 kHz | **−0.18 %** |
 
 **ROM error spread 0.83 pp against an 85 pp yield gap** — the comparison is not a modelling
-artefact. Mesh convergence is reported; trilinear elements shear-locked and were rejected. A
-40-point COMSOL cross-check was staged but not run (licence expired); it was never on the
-critical path, and an open-source check a reviewer can re-run is worth more than a commercial
-one they cannot.
+artefact. Mesh convergence is reported; trilinear elements shear-locked and were rejected.
 
-**Assumption robustness.** Sobol shows residual stress dominates — and it is the least justified
-row in the process table. Every σ scaled 0.5× and 2× in turn, 13 variants: **M3 wins 13 of 13**,
-margin **15.8–31.0 pp**, worst case being a doubling of that same dominant parameter.
+### 6.4 Robustness to the process assumptions
 
-## 7 · Limitations and negative results
+Sobol attribution shows residual stress dominates the variance — and it is the least justified row
+in the process table. Every σ scaled 0.5× and 2× in turn, 13 variants: **M3 wins 13 of 13**, margin
+**15.8–31.0 pp**, the worst case being a doubling of that same dominant parameter. The conclusion
+does not depend on the process table being right.
 
-Reported because a submission that only reports its wins is not a scientific document.
-
-**A conformal lower-confidence-bound selection rule failed.** It changes nothing at any α — a
-constant conformal quantile shifts every logit equally and therefore cannot move an argmax, and
-the heteroscedastic variant does not reorder either, because low-spread designs are both
-high-yield and easy to predict. Reported as a negative ablation, not presented as a contribution.
-
-Further: Euler–Bernoulli neglects shear and rotary inertia and assumes rigid anchors (quantified
-in §6, shown not to affect the conclusion); the process table is assumed rather than measured on
-a specific line, and substituting real wafer-level metrology is the highest-value change
-available to this work; fabricated copies are drawn independently while real wafers carry
-correlated components; Sobol indices require *N* ≳ 4,000 for stability; no design reaches
-Cpk 1.33 at ±1.5 %, which is precisely why production MEMS timing references are trimmed, so the
-claim is about *ordering*, not production readiness; and one device family is demonstrated — the
-formulation is device-agnostic, the demonstration is not.
-
-## 8 · Reproducibility
+## 7 · Reproducibility
 
 Every number in this report can be checked from scratch in under three minutes on a laptop:
 `pip install -r requirements.txt && python run_all.py`. There is no dataset to download and none
 to take on trust — it is *generated* from a fixed random seed, so the training data cannot have
-been curated to favour the result, and a reviewer re-running gets the identical 1.46 M samples.
+been curated to favour the result, and a reviewer re-running obtains the identical 1.46 M samples.
 Six pinned dependencies, no GPU, no commercial solver. `tests.py` runs 21 verification checks;
-`src/fem.py` reproduces the FEM anchoring; `notebooks/demo.ipynb` executes the argument
-interactively on a free Colab runtime. All randomness is seeded, the candidate pool uses a
-different seed from training, and final scoring uses a fresh unseen seed. Every reported number
-is emitted to `results/results.json`.
+`src/fem.py` reproduces the finite-element anchoring; `notebooks/demo.ipynb` executes the argument
+interactively on a free hosted runtime. All randomness is seeded, the candidate pool uses a
+different seed from training, and final scoring uses a fresh unseen seed. Every reported number is
+emitted to `results/results.json`.
 
 ---
 

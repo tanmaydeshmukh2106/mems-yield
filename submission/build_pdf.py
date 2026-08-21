@@ -144,8 +144,8 @@ HTML_SHELL = """<!doctype html>
 
 # One-page documents are legitimately set tighter than multi-page ones.
 COMPACT = """
-@page { size: A4; margin: 11mm 12mm 10mm 12mm; }
-body { font-size: 7.65pt; line-height: 1.22; max-width: 190mm; }
+@page { size: A4; margin: 10mm 11mm 9mm 11mm; }
+body { font-size: 7.45pt; line-height: 1.20; max-width: 194mm; }
 h1 { font-size: 14.5pt; margin-bottom: 1.4mm; }
 h1 + p { font-size: 8.8pt; }
 h2 { font-size: 9.6pt; margin: 3.4mm 0 1.4mm 0; }
@@ -160,8 +160,8 @@ li { margin-bottom: 0.7mm; }
 
 
 REPORT = """
-@page { size: A4; margin: 12mm 13mm 11mm 13mm; }
-body { font-size: 7.7pt; line-height: 1.23; max-width: 190mm; }
+@page { size: A4; margin: 10mm 11mm 9mm 11mm; }
+body { font-size: 7.3pt; line-height: 1.20; max-width: 196mm; }
 h1 { font-size: 14pt; margin-bottom: 1.4mm; }
 h1 + p { font-size: 8.8pt; }
 h2 { font-size: 9.3pt; margin: 3.2mm 0 1.3mm 0; }

@@ -289,10 +289,7 @@ were rejected**; quadratic serendipity elements converge to within 0.3 % of the 
 Both facts are in `results/fem_convergence.csv`.
 
 *Why scikit-fem:* a commercial-solver result is a CSV a reviewer must take on trust. This runs
-inside the same one-command pipeline on any machine. A 40-point COMSOL cross-check was staged
-(`comsol_points.csv`) before the institutional licence turned out to have expired; it was never
-on the critical path, and an open-source check a reviewer can re-run is worth more here than a
-commercial one they cannot.
+inside the same one-command pipeline on any machine.
 
 ### Robustness — does the conclusion survive being wrong?
 
@@ -416,7 +413,6 @@ src/analysis.py            Sobol, Cpk/ppm, tolerance allocation, robustness swee
 src/fem.py                 3D FEM anchoring (scikit-fem), licence-free
 src/validate_published.py  calibration against measured published devices
 src/figures.py             all figures
-src/comsol_points.py       40 geometries staged for an optional COMSOL cross-check
 tests.py                   21 verification checks
 run_all.py                 one-command reproduction of every reported number
 notebooks/demo.ipynb       interactive walkthrough, Colab-ready
@@ -438,7 +434,3 @@ results/                   all outputs, including machine-readable results.json
 [9] F. D. Bannon, J. R. Clark, C. T.-C. Nguyen, High-Q HF microelectromechanical filters, *IEEE JSSC*, 35(4):512–526, 2000.
 [10] Tailored measurement setup for the contactless characterization of MEMS resonators at the wafer level, *J. Sens. Sens. Syst.*, 14:89, 2025.
 
----
-
-**Licence:** MIT. Dataset generator, models, validation set and analysis are released together
-so the work can be extended, corrected, or refuted.
