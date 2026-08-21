@@ -434,3 +434,6 @@ results/                   all outputs, including machine-readable results.json
 [9] F. D. Bannon, J. R. Clark, C. T.-C. Nguyen, High-Q HF microelectromechanical filters, *IEEE JSSC*, 35(4):512–526, 2000.
 [10] Tailored measurement setup for the contactless characterization of MEMS resonators at the wafer level, *J. Sens. Sens. Syst.*, 14:89, 2025.
 
+---
+
+Released under the MIT licence — free to run, reproduce and build on.

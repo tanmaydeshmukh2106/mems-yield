@@ -81,3 +81,7 @@ what we shipped against what their own run produces.
 - Sobol sensitivity indices require N ≳ 4,000 to be stable; this is documented in
   `src/analysis.py` and verified in `tests.py`.
 
+## Licence
+
+Released under the MIT licence, so reviewers and the wider MEMS community are free to run,
+reproduce, modify and build on the simulations without restriction.
