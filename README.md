@@ -132,9 +132,15 @@ elements shear-lock badly and were rejected; quadratic serendipity converges to 
 0.3 % of the ROM by 16×3×3. Across slenderness 10–80 the mean ROM error is 1.2 %, rising to
 5 % only for stubby beams (L/w = 10) that no method selects.
 
-*Why scikit-fem rather than COMSOL:* a COMSOL result is a CSV a reviewer must take on trust.
-This runs inside the same one-command pipeline on any machine. COMSOL remains a useful
-independent commercial cross-check, but nothing here depends on it.
+*Why scikit-fem:* a commercial-solver result is a CSV a reviewer must take on trust. This runs
+inside the same one-command pipeline, on any machine, with no licence — so the FEM check is
+*reproducible* rather than merely reported.
+
+We staged a 40-point COMSOL cross-check (`src/comsol_points.py`, `comsol_points.csv`) before
+discovering the institutional licence had expired. It was never on the critical path, and its
+absence costs nothing: the anchoring is complete, and an open-source check a reviewer can
+re-run is worth more here than a commercial one they cannot. The staging is left in the
+repository so the cross-check can be run by anyone who does have a seat.
 
 ---
 

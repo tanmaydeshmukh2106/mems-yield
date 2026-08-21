@@ -8,3 +8,4 @@ venv/
 # that the code rebuilds deterministically would make the repo heavier without
 # making it more reproducible.
 results/dataset.csv
+notebooks/executed.ipynb

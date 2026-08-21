@@ -16,12 +16,17 @@ deformation and rotary inertia. If that error is slenderness-dependent, part of
 the M1-vs-M3 gap could be a modelling artefact rather than physics. This module
 measures the error as a function of slenderness and settles the question.
 
-Why scikit-fem rather than COMSOL
----------------------------------
-A COMSOL result is a CSV a reviewer must take on trust. This runs inside the
-same one-command pipeline, on any machine, with no licence -- so the FEM check
-is reproducible rather than merely reported. COMSOL remains useful as an
-independent commercial cross-check, but nothing here depends on it.
+Why scikit-fem
+--------------
+A commercial-solver result is a CSV a reviewer must take on trust. This runs
+inside the same one-command pipeline, on any machine, with no licence -- so the
+FEM check is reproducible rather than merely reported.
+
+A 40-point COMSOL cross-check was staged (see comsol_points.py) before the
+institutional licence turned out to have expired. It was never on the critical
+path and its absence costs nothing: the anchoring below is complete, and an
+open-source check a reviewer can re-run is worth more than a commercial one
+they cannot. The staging is left in place for anyone who has a seat.
 
 Method: 3D linear elasticity on a structured hexahedral mesh, both ends fully
 clamped, generalised eigenproblem K phi = lambda M phi solved by shift-invert
