@@ -4,8 +4,6 @@ Tanmay Deshmukh · 24BVD0091 · Vellore Institute of Technology, Vellore
 Mentor: Dr Rajan Kumar Pandey, Professor, Micro & Nanoelectronics, SENSE, VIT Vellore · IEEE Senior Member 90887906
 ISMC 2026, Track 2 — AI for MEMS · data-driven process & yield optimization · `github.com/tanmaydeshmukh2106/mems-yield`
 
-## Where this sits
-
 The AI-for-MEMS literature follows one template: sweep a finite-element (FEM) model over nominal
 geometry, train a network, report a 10³–10⁵× speedup, optimise with it [1–3]. Every training
 point in that pipeline assumes perfect fabrication, so what the network learns is
@@ -35,7 +33,7 @@ Every statement of precedence here follows from an August 2026 literature search
 *to our knowledge*. A negative literature result cannot be proven and we invite correction; no
 quantitative result depends on it.
 
-## Method
+## Methodology
 
 ```
    DESIGN SPACE                                    PROCESS SPACE
@@ -86,7 +84,7 @@ pull-in at λ = 4/27. Every closed-form limit is unit-tested — thickness indep
 vibration, reduction to Euler–Bernoulli at zero stress and zero bias, monotonicity of stress and
 bias effects, pull-in validity bounds — in 21 checks that ship with the code.
 
-## Data
+## Datasets
 
 The dataset is generated rather than downloaded, rebuilt from a fixed seed in about five seconds,
 which makes it exactly as portable and as auditable as the code itself.
@@ -120,7 +118,7 @@ The result is 1.46 M physics evaluations in about five seconds on a laptop CPU. 
 commercial-FEM sweep at 30 s per solve would take roughly 1.4 years, which is why the
 reduced-order model is a requirement rather than a shortcut.
 
-## Models
+## Model architecture
 
 Three levels of prediction are compared, so that the baseline is the strongest form of current
 practice rather than one built to lose. L1 is the literature template: an MLP mapping nominal
@@ -246,7 +244,7 @@ thing to attack first. Scaling every σ by 0.5× and 2× in turn gives thirteen 
 thirteen by a margin of 15.8 to 31.0 pp, the worst case being a doubling of that same dominant
 parameter. The conclusion does not rest on the process table being right.
 
-## Reproducing it
+## Reproducibility
 
 Every number in this report can be checked from scratch in under three minutes on a laptop with
 `pip install -r requirements.txt && python run_all.py`. There is no dataset to download and none

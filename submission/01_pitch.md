@@ -4,7 +4,7 @@ Tanmay Deshmukh · 24BVD0091 · Vellore Institute of Technology, Vellore
 Mentor: Dr Rajan Kumar Pandey, Professor, Micro & Nanoelectronics, SENSE, VIT Vellore · IEEE Senior Member 90887906
 ISMC 2026, Track 2 — AI for MEMS · data-driven process & yield optimization · `github.com/tanmaydeshmukh2106/mems-yield`
 
-## The problem
+## Problem statement
 
 Published AI surrogates for MEMS all predict what a device would do if it were fabricated
 perfectly. The recipe is familiar: sweep a finite-element (FEM) model over nominal geometry,
@@ -21,7 +21,7 @@ the peak of the nominal performance landscape, and that peak is also the point o
 sensitivity to dimensional error. It selects the knife edge over the plateau every time, because
 variation was never in the model.
 
-## What we do instead
+## The AI approach
 
 We train the surrogate on the *distribution* of as-fabricated performance rather than on a single
 nominal value. Ground truth for one design means re-simulating it 64 times with randomly
@@ -65,7 +65,7 @@ These follow from an August 2026 literature search and are stated as *to our kno
 than as established priority. A negative literature result cannot be proven, and we invite
 correction. Nothing quantitative below depends on them.
 
-## What it changes
+## Impact on MEMS
 
 A 1 MHz clamped–clamped SOI beam with a ±1.5 % spec band, every method scored by the same
 referee: a fresh 1024-sample Monte Carlo on a seed none of them saw.
@@ -90,8 +90,6 @@ gives 2.60 MHz. Against 3D finite elements, the reduced-order error across the t
 designs spans 0.83 pp, which cannot account for an 85 pp yield gap. Scaling every process σ by
 0.5× and 2× in turn, our design wins all thirteen variants.
 
-## Why a MEMS group should care
-
 The same machinery answers the questions a process engineer actually asks. Sobol variance
 attribution apportions the output scatter among the inputs and identifies which parameter is
 costing the yield. It shows our optimiser cut the sidewall-taper contribution from 35.6 % to
@@ -101,7 +99,7 @@ problem turns a design result into an equipment specification: reaching 99 % yie
 etch-bias σ tightened from 15 nm to 8.9 nm. Results are reported in Cpk and ppm defective, the
 language manufacturing already uses.
 
-## Reproducing it
+## Reproducibility
 
 Every number here can be checked from scratch in three minutes on a laptop with
 `pip install -r requirements.txt && python run_all.py`. There is no dataset to download and none
