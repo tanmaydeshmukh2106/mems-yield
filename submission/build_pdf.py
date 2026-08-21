@@ -1,0 +1,191 @@
+"""
+Build print-ready HTML from the submission Markdown.
+
+Open each .html in Chrome and press Ctrl+P -> "Save as PDF".
+Set margins to "Default" and enable "Background graphics".
+
+A4, professional typography, tables ruled rather than boxed, page-break control
+so headings do not strand at the foot of a page.
+"""
+
+import pathlib
+import re
+import markdown
+
+HERE = pathlib.Path(__file__).parent
+
+CSS = """
+@page { size: A4; margin: 17mm 16mm 16mm 16mm; }
+
+/* Force a light rendering regardless of the viewer's OS or browser theme.
+   Without this, a dark-mode Chrome can invert the page at print time. */
+:root { color-scheme: light only; }
+html {
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  forced-color-adjust: none;
+  background: #ffffff;
+}
+body { background: #ffffff !important; color: #16191d !important; }
+@media print { html, body { background: #ffffff !important; } }
+
+body {
+  font-family: "Charter", "Georgia", "Times New Roman", serif;
+  font-size: 9.4pt;
+  line-height: 1.44;
+  color: #16191d;
+  max-width: 178mm;
+  margin: 0 auto;
+  padding: 0 2mm;
+  hyphens: auto;
+}
+
+h1 {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 17pt; line-height: 1.2;
+  margin: 0 0 2mm 0; letter-spacing: -0.2px;
+  color: #0b0d10;
+}
+h2 {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 11pt; margin: 6mm 0 2mm 0;
+  padding-bottom: 1.1mm;
+  border-bottom: 0.5pt solid #c3c9d2;
+  color: #0b0d10;
+  page-break-after: avoid; break-after: avoid;
+}
+h3 {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 9.8pt; margin: 4mm 0 1.5mm 0; color: #23282f;
+  page-break-after: avoid; break-after: avoid;
+}
+p { margin: 0 0 2.2mm 0; text-align: justify; }
+
+strong { color: #000; font-weight: 700; }
+em { color: #2a2f36; }
+
+/* subtitle block directly under the title */
+h1 + p { font-size: 10pt; color: #3a4048; text-align: left; margin-bottom: 1mm; }
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 2.5mm 0 3.5mm 0;
+  font-size: 8.5pt;
+  page-break-inside: avoid; break-inside: avoid;
+}
+th {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 7.9pt; font-weight: 600;
+  text-align: left; padding: 1.5mm 2mm;
+  border-bottom: 0.9pt solid #2b3038;
+  border-top: 0.9pt solid #2b3038;
+  background: #f4f6f8;
+  letter-spacing: 0.2px;
+}
+td { padding: 1.35mm 2mm; border-bottom: 0.4pt solid #dde1e6; vertical-align: top; }
+tr:last-child td { border-bottom: 0.9pt solid #2b3038; }
+td:nth-child(n+2), th:nth-child(n+2) { text-align: right; }
+td:first-child, th:first-child { text-align: left; }
+
+code {
+  font-family: "Consolas", "SF Mono", "Menlo", monospace;
+  font-size: 8.2pt; background: #f2f4f6;
+  padding: 0.3mm 0.9mm; border-radius: 2px; color: #1d2228;
+}
+pre {
+  background: #f7f8fa; border: 0.4pt solid #d9dde3; border-left: 2pt solid #6b7785;
+  padding: 2.5mm 3mm; margin: 3mm 0; border-radius: 2px;
+  font-family: "Consolas", "SF Mono", "Menlo", monospace;
+  font-size: 7.3pt; line-height: 1.34; overflow-x: auto;
+  page-break-inside: avoid; break-inside: avoid;
+}
+pre code { background: none; padding: 0; font-size: inherit; }
+
+blockquote {
+  margin: 3mm 0; padding: 2.2mm 4mm;
+  border-left: 2.2pt solid #2b3038; background: #f5f7f9;
+  font-style: normal; page-break-inside: avoid; break-inside: avoid;
+}
+blockquote p { margin: 0; text-align: left; }
+blockquote strong { color: #000; }
+
+hr { border: none; border-top: 0.5pt solid #c3c9d2; margin: 5mm 0; }
+
+ul, ol { margin: 0 0 2.5mm 0; padding-left: 5.5mm; }
+li { margin-bottom: 1.1mm; text-align: justify; }
+
+a { color: #1a4f7a; text-decoration: none; }
+
+/* the header identity block: team / mentor / repository */
+.meta { font-size: 8.6pt; line-height: 1.5; color: #333a42; margin-bottom: 3mm; }
+"""
+
+HTML_SHELL = """<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>{title}</title>
+<style>{css}</style></head><body>
+{body}
+</body></html>"""
+
+
+# One-page documents are legitimately set tighter than multi-page ones.
+COMPACT = """
+@page { size: A4; margin: 12mm 13mm 11mm 13mm; }
+body { font-size: 8.35pt; line-height: 1.30; max-width: 184mm; }
+h1 { font-size: 14.5pt; margin-bottom: 1.4mm; }
+h1 + p { font-size: 8.8pt; }
+h2 { font-size: 9.6pt; margin: 3.4mm 0 1.4mm 0; }
+p { margin: 0 0 1.5mm 0; }
+table { margin: 1.6mm 0 2.2mm 0; font-size: 7.9pt; }
+th { font-size: 7.3pt; padding: 1.1mm 1.6mm; }
+td { padding: 0.95mm 1.6mm; }
+blockquote { margin: 2mm 0; padding: 1.6mm 3.2mm; }
+hr { margin: 3mm 0; }
+li { margin-bottom: 0.7mm; }
+"""
+
+
+REPORT = """
+@page { size: A4; margin: 13mm 14mm 12mm 14mm; }
+body { font-size: 8.25pt; line-height: 1.28; max-width: 184mm; }
+h1 { font-size: 14pt; margin-bottom: 1.4mm; }
+h1 + p { font-size: 8.8pt; }
+h2 { font-size: 9.3pt; margin: 3.2mm 0 1.3mm 0; }
+h3 { font-size: 8.6pt; margin: 2.3mm 0 1.0mm 0; }
+p { margin: 0 0 1.5mm 0; }
+table { margin: 1.6mm 0 2.1mm 0; font-size: 7.6pt; }
+th { font-size: 7.0pt; padding: 0.95mm 1.5mm; }
+td { padding: 0.85mm 1.5mm; }
+pre { font-size: 6.2pt; line-height: 1.24; padding: 1.8mm 2.4mm; margin: 2mm 0; }
+blockquote { margin: 2mm 0; padding: 1.6mm 3.2mm; }
+hr { margin: 3mm 0; }
+ul, ol { margin: 0 0 1.7mm 0; }
+li { margin-bottom: 0.7mm; }
+"""
+
+
+def convert(md_path: pathlib.Path) -> pathlib.Path:
+    text = md_path.read_text(encoding="utf-8")
+    if "pitch" in md_path.name:
+        css = CSS + COMPACT
+    elif "technical_report" in md_path.name:
+        css = CSS + REPORT
+    else:
+        css = CSS
+    html = markdown.markdown(
+        text,
+        extensions=["tables", "fenced_code", "sane_lists", "attr_list"],
+    )
+    title = re.sub(r"[#*]", "", text.splitlines()[0]).strip()
+    out = md_path.with_suffix(".html")
+    out.write_text(HTML_SHELL.format(title=title, css=css, body=html),
+                   encoding="utf-8")
+    return out
+
+
+if __name__ == "__main__":
+    for md in sorted(HERE.glob("*.md")):
+        out = convert(md)
+        kb = out.stat().st_size / 1024
+        print(f"  {md.name:<42s} -> {out.name}  ({kb:.0f} KB)")
+    print("\nOpen each .html in Chrome, Ctrl+P, 'Save as PDF'.")
+    print("Margins: Default.  Enable 'Background graphics'.")

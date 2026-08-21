@@ -2,9 +2,8 @@
 
 **ISMC 2026 · Track 2 — AI for MEMS** · sub-track: *data-driven process & yield optimization*
 
-**Team** Tanmay Deshmukh, [reg. no.], Vellore Institute of Technology, Vellore
-**Faculty mentor** Dr. Rajan Kumar Pandey, Professor, Dept. of Micro & Nanoelectronics, SENSE,
-VIT Vellore — IEEE member no. [TO CONFIRM]
+**Team** Tanmay Deshmukh, [reg. no.], Vellore Institute of Technology, Vellore  
+**Faculty mentor** Dr. Rajan Kumar Pandey, Professor, Dept. of Micro & Nanoelectronics, SENSE, VIT Vellore — IEEE member no. [TO CONFIRM]  
 **Repository** `github.com/tanmaydeshmukh2106/mems-yield`
 
 ---
@@ -15,11 +14,10 @@ The AI-for-MEMS literature is dominated by one template: sweep a FEM model over 
 geometry, train a network, report a 10³–10⁵× speedup, optimise with it [1–3]. Every training
 point assumes perfect fabrication, so the learned function is *f*(nominal geometry).
 
-Real SOI/DRIE processes introduce lateral etch bias, sidewall taper, device-layer thickness
-tolerance, anchor undercut and residual stress. Since *f₀ ∝ w/L²*, sub-micron dimensional error
-becomes percent-level frequency error. **The failure mode is adverse selection**: an optimiser
-driven by a nominal surrogate climbs to the peak of the nominal landscape, which is also the
-point of maximum sensitivity to dimensional error.
+Real SOI/DRIE processes introduce etch bias, sidewall taper, thickness tolerance, undercut and
+residual stress. Since *f₀ ∝ w/L²*, sub-micron dimensional error becomes percent-level frequency
+error. **The failure mode is adverse selection**: an optimiser driven by a nominal surrogate
+climbs to the peak of the nominal landscape — also the point of maximum sensitivity to error.
 
 **Relation to existing work.** Variation-aware and yield-aware design is established practice in
 analog and photonic IC design [4–6]; conformal prediction for neural surrogates is active in
@@ -38,27 +36,22 @@ that the transfer changes design decisions, not merely accuracy figures.**
 ## 2 · Methodology
 
 ```
- DESIGN SPACE (5-D, Sobol, log-scaled)      PROCESS SPACE (6 perturbations, QMC)
-              │                                          │
-              └──────────────────┬───────────────────────┘
-                                 ▼
-              REDUCED-ORDER PHYSICS  ~3×10⁵ evaluations/s
-              Euler–Bernoulli → axial stress → electrostatic
-              softening at the statically deflected equilibrium
-                                 ▼
-              QMC MONTE CARLO  64 as-fabricated copies per design
-              with common random numbers across designs
-                                 ▼
-              GROUND TRUTH  mean f · spread · yield
-              22,773 designs × 64 = 1.46 M evaluations in ≈5 s
-                                 ▼
-              SURROGATE (C1,C4) → [residual shift, log spread, logit yield]
-                                 ▼
-              CONFORMAL CALIBRATION (C3) → coverage guarantee
-                                 ▼
-              YIELD-AWARE SEARCH (C2)  screen 115,998 → 64 → verify
-                                 ▼
-              PROCESS ANALYSIS (C5)  Sobol · Cpk/ppm · tolerance allocation
+ DESIGN SPACE (5-D Sobol, log-scaled)  ─┐   ┌─  PROCESS SPACE (6 perturbations, QMC)
+                                        ▼   ▼
+   REDUCED-ORDER PHYSICS  ~3×10⁵ eval/s │ Euler–Bernoulli → axial stress →
+                                        │ electrostatic softening at deflected equilibrium
+                                        ▼
+   QMC MONTE CARLO  64 as-fabricated copies/design, common random numbers
+                                        ▼
+   GROUND TRUTH  mean f · spread · yield   │  22,773 × 64 = 1.46 M evaluations in ≈5 s
+                                        ▼
+   SURROGATE (C1,C4) → [residual shift, log spread, logit yield]   91× faster than the MC
+                                        ▼
+   CONFORMAL CALIBRATION (C3) → distribution-free coverage guarantee
+                                        ▼
+   YIELD-AWARE SEARCH (C2)  screen 115,998 → shortlist 64 → exact MC verify
+                                        ▼
+   PROCESS ANALYSIS (C5)  Sobol attribution · Cpk/ppm · tolerance allocation
 ```
 
 **Device.** Clamped–clamped in-plane flexural beam resonator on SOI. The model chain is kept
@@ -99,11 +92,10 @@ thickness into the width error.
 
 **Sampling decisions**, each for a stated reason: **Sobol** over Latin hypercube (better
 space-filling in 5-D, extensible); **log-space** for geometric variables since *f₀ ∝ w/L²* is
-multiplicative; **QMC** for the inner variation loop (~64 quasi-random ≈ ~500 pseudo-random
-draws); **common random numbers** across designs, so design-to-design *differences* — the
-quantity the optimiser acts on — are not swamped by sampling noise; **stratified sampling**, a
-uniform sweep plus an importance-sampled batch near the target frequency, screened on the
-closed-form nominal frequency only so it leaks no information about variation, spread or yield.
+multiplicative; **QMC** for the inner variation loop (~64 quasi-random ≈ ~500 pseudo-random);
+**common random numbers** across designs, so design-to-design *differences* — what the optimiser
+acts on — are not swamped by sampling noise; **stratified sampling**, screened on the nominal
+frequency only, so it leaks no information about variation, spread or yield.
 
 Result: **1.46 M physics evaluations in ≈5 s** (≈3×10⁵ /s, vectorised NumPy). The equivalent
 commercial-FEM sweep at 30 s/solve would take ≈1.4 years — the reduced-order model is a
@@ -228,41 +220,40 @@ one they cannot.
 
 **Assumption robustness.** Sobol shows residual stress dominates — and it is the least justified
 row in the process table. Every σ scaled 0.5× and 2× in turn, 13 variants: **M3 wins 13 of 13**,
-margin **15.8–31.0 pp**. The worst case is doubling the dominant, least-defensible parameter.
+margin **15.8–31.0 pp**, worst case being a doubling of that same dominant parameter.
 
 ## 7 · Limitations and negative results
 
 Reported because a submission that only reports its wins is not a scientific document.
 
-1. **A conformal lower-confidence-bound selection rule failed.** It changes nothing at any α — a
-   constant conformal quantile shifts every logit equally and cannot move an argmax, and the
-   heteroscedastic variant does not reorder because low-spread designs are both high-yield and
-   easy to predict. Reported as a negative ablation.
-2. Euler–Bernoulli neglects shear and rotary inertia and assumes rigid anchors; quantified in §6
-   and shown not to affect the conclusion.
-3. The process table is assumed, not measured on a specific line. Substituting real wafer-level
-   metrology is the highest-value change available to this work.
-4. Fabricated copies are drawn independently; real wafers carry correlated components.
-5. Sobol indices require *N* ≳ 4,000 for stability; documented and verified in `tests.py`.
-6. No design reaches Cpk 1.33 at ±1.5 %, which is why production MEMS timing references are
-   trimmed. The claim is about *ordering*, not production readiness.
-7. One device family demonstrated; the formulation is device-agnostic, the demonstration is not.
+**A conformal lower-confidence-bound selection rule failed.** It changes nothing at any α — a
+constant conformal quantile shifts every logit equally and therefore cannot move an argmax, and
+the heteroscedastic variant does not reorder either, because low-spread designs are both
+high-yield and easy to predict. Reported as a negative ablation, not presented as a contribution.
+
+Further: Euler–Bernoulli neglects shear and rotary inertia and assumes rigid anchors (quantified
+in §6, shown not to affect the conclusion); the process table is assumed rather than measured on
+a specific line, and substituting real wafer-level metrology is the highest-value change
+available to this work; fabricated copies are drawn independently while real wafers carry
+correlated components; Sobol indices require *N* ≳ 4,000 for stability; no design reaches
+Cpk 1.33 at ±1.5 %, which is precisely why production MEMS timing references are trimmed, so the
+claim is about *ordering*, not production readiness; and one device family is demonstrated — the
+formulation is device-agnostic, the demonstration is not.
 
 ## 8 · Reproducibility
 
-`pip install -r requirements.txt && python run_all.py` — under three minutes on a laptop CPU.
-Six pinned dependencies; no GPU, no deep-learning framework, no commercial solver, no licence.
-`python tests.py` runs 21 verification checks; `python src/fem.py` reproduces the FEM anchoring;
-`notebooks/demo.ipynb` executes the full argument interactively on a free Colab runtime. All
-randomness is seeded; the candidate pool uses a different seed from training, and final scoring
-uses a fresh unseen seed. Every reported number is emitted to `results/results.json`.
+`pip install -r requirements.txt && python run_all.py` — under three minutes on a laptop CPU, six
+pinned dependencies, no GPU or commercial solver. `tests.py` runs 21 verification checks;
+`src/fem.py` reproduces the FEM anchoring; `notebooks/demo.ipynb` executes the argument
+interactively on a free Colab runtime. All randomness is seeded, the candidate pool uses a
+different seed from training, and final scoring uses a fresh unseen seed. Every reported number
+is emitted to `results/results.json`.
 
 ---
 
-**References** — [1] *Microsystems & Nanoengineering*, 2026. [2] *Microsyst. Nanoeng.*, 2024.
-[3] *Sensors and Actuators A*, 2023. [4] PoBO, chance-constrained yield-aware optimization of
-photonic ICs. [5] RobustAnalog, variation-aware analog design via multi-task RL.
-[6] Distributionally robust circuit design optimization under variation shifts. [7] Conformal
-prediction for neural operators, 2026. [8] UQ of surrogate models using conformal prediction,
-*Mach. Learn.: Sci. Technol.* [9] Bannon, Clark & Nguyen, *IEEE JSSC* 35(4):512–526, 2000.
-[10] *J. Sens. Sens. Syst.*, 14:89, 2025.
+**References** — [1] *Microsyst. Nanoeng.* 2026. [2] *Microsyst. Nanoeng.* 2024. [3] *Sens.
+Actuators A* 2023. [4] PoBO, chance-constrained yield-aware optimization of photonic ICs.
+[5] RobustAnalog, variation-aware analog design via multi-task RL. [6] Distributionally robust
+circuit design under variation shifts. [7] Conformal prediction for neural operators, 2026.
+[8] UQ of surrogate models using conformal prediction, *MLST*. [9] Bannon, Clark & Nguyen,
+*IEEE JSSC* 35(4):512–526, 2000. [10] *J. Sens. Sens. Syst.* 14:89, 2025.
