@@ -19,19 +19,29 @@ residual stress. Since *f₀ ∝ w/L²*, sub-micron dimensional error becomes pe
 error. **The failure mode is adverse selection**: an optimiser driven by a nominal surrogate
 climbs to the peak of the nominal landscape — also the point of maximum sensitivity to error.
 
+
 **Relation to existing work.** Variation-aware and yield-aware design is established practice in
 analog and photonic IC design [4–6]; conformal prediction for neural surrogates is active in
-scientific ML [7,8]. We claim neither as our invention. **Our contribution is the transfer of
-both into MEMS — where variation is larger and the sim-to-fab gap wider — and the demonstration
-that the transfer changes design decisions, not merely accuracy figures.**
+scientific ML [7,8]. We claim neither as our invention, and we state the gap as a search result
+rather than a fact: **we found no application of either to MEMS**. **Our contribution is the
+transfer of both into MEMS — where variation is larger and the sim-to-fab gap wider — and the
+demonstration that the transfer changes design decisions, not merely accuracy figures.**
 
 | | Contribution |
 |:--|:--|
-| **C1** | First MEMS surrogate trained on the *distribution* of as-fabricated performance (mean, spread, yield) rather than nominal frequency. It replaces the **Monte Carlo**, not the FEM solve. |
-| **C2** | First quantified demonstration that nominal-geometry optimisation actively selects worse designs — measured against a *steelmanned* industrial baseline. |
-| **C3** | First calibrated-uncertainty MEMS surrogate; distribution-free coverage within 0.8 pp of target at every level. |
-| **C4** | Physics-residual formulation for MEMS surrogates: **7.71 % → 0.43 %** error, 18×, at zero additional cost. |
-| **C5** | A process-engineering layer — Sobol attribution, Cpk/ppm, tolerance allocation — that the AI-for-MEMS literature does not report. |
+| **C1** | A MEMS surrogate trained on the *distribution* of as-fabricated performance (mean, spread, yield) rather than nominal frequency — to our knowledge the first. It replaces the **Monte Carlo**, not the FEM solve. |
+| **C2** | Quantified evidence that nominal-geometry optimisation actively selects worse designs — measured against a *steelmanned* industrial baseline. |
+| **C3** | Calibrated uncertainty on a MEMS surrogate: distribution-free coverage within 0.8 pp of target at every level. We found no prior MEMS surrogate reporting it. |
+| **C4** | A physics-residual target formulation for MEMS surrogates: **7.71 % → 0.43 %** error, 18×, at zero additional cost. |
+| **C5** | A process-engineering layer — Sobol attribution, Cpk/ppm, tolerance allocation — not reported in the AI-for-MEMS surrogate work we surveyed. |
+
+**Basis for these claims.** Every statement of precedence here is the outcome of a
+literature search conducted in August 2026 over the AI-for-MEMS surrogate literature and
+the variation-aware IC-design literature, and is stated as *to our knowledge* rather than
+as established priority. A negative literature result cannot be proven, and we invite
+correction. **None of the quantitative results depend on these claims being upheld:** the
+yield, calibration, validation and robustness numbers stand whoever published first.
+
 
 ## 2 · Methodology
 

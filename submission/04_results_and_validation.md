@@ -167,8 +167,9 @@ adaptive intervals absorb it rather than inflating every prediction.
 
 ![Conformal coverage](../mems-yield/results/fig3_coverage.png)
 
-*Promised versus delivered coverage. No published MEMS surrogate reports this — a mean error is
-not actionable inside a design loop; a calibrated interval tells you when to fall back to FEM.*
+*Promised versus delivered coverage. We found no prior MEMS surrogate reporting this — a mean
+error is not actionable inside a design loop; a calibrated interval tells you when to fall back
+to FEM.*
 
 ## 5 · Device calibration against measured silicon
 

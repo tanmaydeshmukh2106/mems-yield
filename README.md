@@ -27,20 +27,29 @@ Five contributions, stated separately because they are separable. Each is reprod
 
 | # | Contribution | Evidence |
 |:--|:--|:--|
-| **C1** | **Reframing the surrogate target.** We are the first to train a MEMS surrogate to predict the *distribution* of as-fabricated performance — mean, spread, and yield — rather than the nominal frequency. The surrogate replaces the **Monte Carlo**, not the FEM solve. | §5, §6.1 |
+| **C1** | **Reframing the surrogate target.** To our knowledge the first MEMS surrogate trained to predict the *distribution* of as-fabricated performance — mean, spread, and yield — rather than the nominal frequency. The surrogate replaces the **Monte Carlo**, not the FEM solve. | §5, §6.1 |
 | **C2** | **Demonstrating adverse selection.** Nominal-geometry optimisation does not merely lose accuracy; it *systematically prefers* high-sensitivity designs. Quantified against a steelmanned industrial baseline, not a strawman. | §6.3 |
-| **C3** | **First calibrated-uncertainty MEMS surrogate.** Split conformal prediction gives distribution-free coverage guarantees. Measured coverage is within 0.8 pp of target at every level. No published MEMS surrogate reports whether it knows when it is wrong. | §6.2 |
-| **C4** | **Physics-residual learning for MEMS surrogates.** Predicting the shift from the closed-form prior instead of the frequency cut error **7.71 % → 0.43 %** (18×) and tightened conformal intervals 33×. | §5 |
-| **C5** | **A process-engineering layer the AI-for-MEMS literature does not report.** Sobol variance attribution, Cpk / ppm capability, and tolerance allocation — turning a design result into an equipment specification. | §7 |
+| **C3** | **Calibrated uncertainty on a MEMS surrogate.** Split conformal prediction gives distribution-free coverage guarantees; measured coverage is within 0.8 pp of target at every level. We found no prior MEMS surrogate that reports whether it knows when it is wrong. | §6.2 |
+| **C4** | **Physics-residual learning.** Predicting the shift from the closed-form prior instead of the frequency cut error **7.71 % → 0.43 %** (18×) and tightened conformal intervals 33×. | §5 |
+| **C5** | **A process-engineering layer not reported in the AI-for-MEMS work we surveyed.** Sobol variance attribution, Cpk / ppm capability, and tolerance allocation — turning a design result into an equipment specification. | §7 |
+
+**Basis for these claims.** Every statement of precedence here is the outcome of a
+literature search conducted in August 2026 over the AI-for-MEMS surrogate literature and
+the variation-aware IC-design literature, and is stated as *to our knowledge* rather than
+as established priority. A negative literature result cannot be proven, and we invite
+correction. **None of the quantitative results depend on these claims being upheld:** the
+yield, calibration, validation and robustness numbers stand whoever published first.
+
+
 
 **Where this builds on existing work.** Variation-aware and yield-aware design is *mature* in
 analog and photonic integrated-circuit design [4–6]; conformal prediction for neural surrogates
-is *active* in scientific machine learning [7,8]. Neither has been applied to MEMS, where
-process variation is substantially larger and the simulation-to-fabrication gap is wider. **We
-do not claim to invent yield-aware design. We claim to be the first to transfer it into MEMS,
-and the first to pair it with calibrated uncertainty in this domain.** That framing is
-deliberate: it is falsifiable, it credits the prior art, and it is the honest description of
-what was done.
+is *active* in scientific machine learning [7,8]. **We found no application of either to MEMS**,
+where process variation is substantially larger and the simulation-to-fabrication gap is wider.
+We do not claim to invent yield-aware design or conformal prediction. **Our contribution is
+transferring them into MEMS and showing the transfer changes design decisions, not merely
+accuracy figures.** That framing is deliberate: it credits the prior art, and — unlike a bare
+priority claim — it is something the results themselves establish.
 
 ---
 

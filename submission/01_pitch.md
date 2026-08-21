@@ -39,16 +39,20 @@ prediction** gives distribution-free coverage: 90 % target, 90.6 % measured.
 ## Novelty
 
 Variation-aware design is mature in analog and photonic IC design; conformal prediction is
-active in scientific ML. **Neither has been applied to MEMS**, where variation is larger and the
-sim-to-fab gap wider. We do not claim to invent yield-aware design — we claim four firsts
-*within MEMS*, each separable and each reproduced by one command:
+active in scientific ML. **We found no application of either to MEMS**, where variation is larger
+and the sim-to-fab gap wider. We do not claim to invent yield-aware design; we claim the transfer
+into MEMS and what it reveals. Four separable contributions, each reproduced by one command:
 
 | | |
 |:--|:--|
-| **N1** | First MEMS surrogate trained on the **distribution** of as-fabricated performance, not nominal frequency |
-| **N2** | First demonstration that nominal optimisation **actively selects worse designs**, against a *steelmanned* industrial baseline |
-| **N3** | First **calibrated-uncertainty** MEMS surrogate — coverage within 0.8 pp at every level |
-| **N4** | First **physics-residual** MEMS surrogate — 18× accuracy gain at zero cost |
+| **N1** | A MEMS surrogate trained on the **distribution** of as-fabricated performance rather than nominal frequency — to our knowledge the first |
+| **N2** | Quantified evidence that nominal optimisation **actively selects worse designs**, measured against a *steelmanned* industrial baseline |
+| **N3** | **Calibrated uncertainty** on a MEMS surrogate — distribution-free coverage within 0.8 pp at every level; we found no prior MEMS surrogate reporting it |
+| **N4** | A **physics-residual** target formulation for MEMS surrogates — **18× accuracy gain** at zero additional cost |
+
+*Basis:* these are the outcome of an August 2026 literature search, stated as *to our
+knowledge* rather than established priority; a negative literature result cannot be proven
+and we invite correction. **No quantitative result depends on them being upheld.**
 
 ## Results
 
@@ -61,11 +65,10 @@ sim-to-fab gap wider. We do not claim to invent yield-aware design — we claim 
 | Bias-compensated — *industry practice* | **68.2 %** | 0.33 | 318,359 |
 | **Variation-aware — ours** | **88.4 %** | **0.49** | **116,211** |
 
-The decisive comparison is against **industry practice**, not the literature: offsetting the
-mask for known etch bias is what a competent designer already does, and it centres the
-distribution correctly. It still loses by 20 points, because it is blind to *sensitivity*.
-Exhaustive Monte Carlo over all 115,998 candidates ranks our pick **2nd**, found with **1,812×
-fewer evaluations** than brute force.
+The decisive comparison is against **industry practice**, not the literature: offsetting the mask
+for known etch bias is what a competent designer already does, and centres the distribution
+correctly. It still loses by 20 points, because it is blind to *sensitivity*. Exhaustive Monte
+Carlo over all 115,998 candidates ranks our pick **2nd**, at **1,812× fewer evaluations**.
 
 **Validation, three independent layers.** *Measured silicon* — Nguyen's canonical 100 MHz beam
 to **−0.23 %** from published geometry alone; mean +4.66 % over three devices, consistently high,
@@ -84,7 +87,6 @@ contribution from 35.6 % to 14.3 % by choosing a wider beam on a thinner device 
 equipment specification: 99 % yield needs etch-bias σ tightened 15 → 8.9 nm. Results are reported
 in Cpk and ppm — the language manufacturing already uses.
 
-**Reproducibility.** `pip install -r requirements.txt && python run_all.py` — under three
-minutes on a laptop CPU, six pinned dependencies, no GPU or commercial solver. The dataset is
-*generated*: 1.46 M evaluations from a fixed seed in five seconds. 21 verification checks and an
-interactive Colab notebook are included.
+**Reproducibility.** `pip install -r requirements.txt && python run_all.py` — under three minutes
+on CPU, six pinned dependencies, no GPU or commercial solver. The dataset is *generated*: 1.46 M
+evaluations from a fixed seed in five seconds. 21 verification checks; interactive Colab notebook.
