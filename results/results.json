@@ -75,7 +75,7 @@
     "yield_mae_pp_gbt": 3.6465437577724793,
     "yield_r_mlp_viable": 0.9541369991231355
   },
-  "speedup_vs_mc": 72.32863766233307,
+  "speedup_vs_mc": 111.06896155647767,
   "conformal": [
     {
       "target": 0.8,
@@ -209,6 +209,32 @@
       "mean_MHz": 1.0009667345185926,
       "sigma_pct": 0.9599471070211896,
       "centering_offset_pct": 0.09667345185927115
+    }
+  ],
+  "yield_decomposition": [
+    {
+      "design": "M1 nominal (literature)",
+      "off_target_pct": -8.358617169571513,
+      "yield_pct": 3.41796875,
+      "yield_if_centred_pct": 28.776830752115035
+    },
+    {
+      "design": "M2 bias-compensated (industry)",
+      "off_target_pct": -0.016964539644459542,
+      "yield_pct": 68.1640625,
+      "yield_if_centred_pct": 67.47327823769295
+    },
+    {
+      "design": "M3a yield-aware, surrogate only",
+      "off_target_pct": 0.8585715146755657,
+      "yield_pct": 71.484375,
+      "yield_if_centred_pct": 85.75986935446585
+    },
+    {
+      "design": "M3 yield-aware, screen+verify (ours)",
+      "off_target_pct": 0.09206091524629478,
+      "yield_pct": 88.37890625,
+      "yield_if_centred_pct": 88.18042588204472
     }
   ],
   "sobol": {

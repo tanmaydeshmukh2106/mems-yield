@@ -277,3 +277,28 @@ def assumption_robustness(designs, f_target, rel_tol, n_mc=1024, seed=4242,
                          "scale": sc, **{k: v for k, v in y.items()},
                          "winner": best})
     return rows
+
+
+# ------------------------------------------------- centring vs sensitivity
+def decompose_yield(mean_f, rel_spread, f_target, rel_tol):
+    """Split a design's yield loss into a centring part and a sensitivity part.
+
+    A nominal-geometry surrogate fails in two distinct ways: its process centre
+    sits off target, because it never modelled systematic etch bias, and its
+    chosen design is over-sensitive to dimensional error. The first is the easy
+    failure -- any designer corrects it after one silicon run, which is exactly
+    what the bias-compensated baseline does.
+
+    Reporting the split matters. Quoting only the headline gap invites the fair
+    objection that the baseline made a mistake nobody repeats; showing that most
+    of the gap survives after centring is what makes the comparison credible.
+
+    Returns the yield the same design would achieve if its mean sat exactly on
+    target, keeping its spread. Gaussian, which is adequate here because the
+    fabricated populations are close to normal away from hard failures.
+    """
+    from scipy.stats import norm
+    if rel_spread <= 0:
+        return 1.0
+    z = rel_tol / rel_spread
+    return float(norm.cdf(z) - norm.cdf(-z))

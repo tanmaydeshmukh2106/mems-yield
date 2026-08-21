@@ -22,10 +22,20 @@ trained against.
 | M3a yield-aware, surrogate argmax only | 1.009 MHz | 1.02 % | 0.48 | 0.21 | 71.5 % | 285,156 |
 | M3 yield-aware, screen and verify, ours | 1.001 MHz | **0.96 %** | **0.52** | **0.49** | **88.4 %** | **116,211** |
 
-M1's negative Cpk means its process centre lies outside the specification band altogether. The
-comparison that matters is M2, not M1: offsetting the mask for known etch bias is standard
-industrial practice and centres the distribution correctly, yet it still loses by twenty points,
-because centring is not the problem and sensitivity is.
+M1's negative Cpk means its process centre lies outside the specification band altogether. Quoting
+its 3.4 % alone would overstate the case, so we decompose it: a nominal surrogate fails twice over,
+its process centre off because it never modelled systematic etch bias, and its chosen design
+over-sensitive to dimensional error.
+
+| Design | Off target | Actual yield | Yield if perfectly centred |
+|:--|--:|--:|--:|
+| M1 nominal | −8.36 % | 3.4 % | 28.8 % |
+| M2 bias-compensated | −0.02 % | 68.2 % | 67.5 % |
+| M3 ours | +0.09 % | 88.4 % | 88.2 % |
+
+Centring accounts for 25 of the 85 points, sensitivity for the other 60. Industry already corrects
+centring, which is exactly what M2 does, so M2 is the comparison that survives scrutiny — and
+**20 points still separate it from ours**, attributable to spread alone, 1.53 % against 0.96 %.
 
 ![Headline result](../mems-yield/results/fig1_headline.png)
 

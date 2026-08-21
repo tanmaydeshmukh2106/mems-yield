@@ -184,6 +184,13 @@ an unseen seed:
 | M3a yield-aware, surrogate only | 1.009 MHz | 1.02 % | 0.21 | 71.5 % | 285,156 |
 | **M3 screen + verify, ours** | 1.001 MHz | **0.96 %** | **0.49** | **88.4 %** | **116,211** |
 
+M1's 3.4 % overstates the case if quoted alone, and we would rather decompose it than be asked
+to. Its process centre sits 8.4 % off target, because a nominal surrogate never modelled
+systematic etch bias; centred on target with its own spread it would reach 28.8 %. That first
+failure is the one industry already corrects, which is precisely what M2 does. **M2 is therefore
+the honest comparison, and 20 of the 85 points survive it** — a gap attributable to sensitivity
+alone, 1.53 % spread against 0.96 %.
+
 The surrogate screens 115,998 candidates down to 64, verified with 16,384 exact evaluations, or
 1,812× fewer than brute force. Scoring the entire pool exhaustively confirms our selection ranks
 second of 115,998, at 87.5 % against a best achievable 89.1 %.

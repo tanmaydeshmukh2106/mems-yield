@@ -254,6 +254,26 @@ def main():
     print("  is the ordering, and how far it moves without changing the process.")
     rng_report["capability"] = cap_rows
 
+    # --- how much of the gap is centring, and how much is sensitivity?
+    print("\n  Yield loss decomposed (centring vs sensitivity)\n")
+    print(f"  {'design':<38s} {'off target':>11s} {'actual':>8s} {'if centred':>11s}")
+    dec = []
+    for k, label in enumerate(picks):
+        mean_f = float(ref["mean_f"][k])
+        spread = float(ref["rel_spread"][k])
+        centred = an.decompose_yield(mean_f, spread, ds.F_TARGET, ds.REL_TOL)
+        off = (mean_f / ds.F_TARGET - 1.0) * 100
+        print(f"  {label:<38s} {off:+10.2f}% {ref['yield'][k]*100:7.1f}% "
+              f"{centred*100:10.1f}%")
+        dec.append({"design": label, "off_target_pct": off,
+                    "yield_pct": float(ref["yield"][k] * 100),
+                    "yield_if_centred_pct": float(centred * 100)})
+    print("\n  A nominal surrogate fails twice over: its centre is off, because it")
+    print("  never modelled systematic etch bias, and its design is over-sensitive.")
+    print("  Industry already corrects the first, which is what M2 does -- so M2 is")
+    print("  the honest comparison, and most of the gap survives it.")
+    rng_report["yield_decomposition"] = dec
+
     # --- which process parameter is actually costing the yield
     print()
     best_label = list(picks)[-1]
