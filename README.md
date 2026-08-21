@@ -105,8 +105,14 @@ python run_all.py    # full pipeline, all figures      ~60 s
 python src/fem.py    # 3D FEM anchoring study          ~2 min
 ```
 
-Interactive notebook: [`notebooks/demo.ipynb`](notebooks/demo.ipynb) — runs end to end on a
-free Colab CPU runtime.
+**Interactive notebook — one click, no install:**
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/tanmaydeshmukh2106/mems-yield/blob/main/notebooks/demo.ipynb)
+
+`notebooks/demo.ipynb` runs the entire argument end to end on a free Colab CPU runtime in about
+five minutes: verification suite, calibration against measured devices, surrogate training,
+conformal coverage, the headline design comparison, 3D FEM anchoring, the 13-variant robustness
+sweep, and the exhaustive brute-force rank check.
 
 Six pinned dependencies. **No GPU, no deep-learning framework, no commercial solver, no licence
 of any kind.**

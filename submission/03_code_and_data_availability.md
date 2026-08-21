@@ -10,6 +10,9 @@ Tanmay Deshmukh (24BVD0091), Vellore Institute of Technology · Mentor: Dr. Raja
 
 **`https://github.com/tanmaydeshmukh2106/mems-yield`** — public, MIT licensed.
 
+**Interactive notebook, no installation required:**
+`colab.research.google.com/github/tanmaydeshmukh2106/mems-yield/blob/main/notebooks/demo.ipynb`
+
 ## Reproducing every reported number
 
 ```bash
