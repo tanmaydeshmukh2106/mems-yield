@@ -2,7 +2,7 @@
 
 **ISMC 2026 · Track 2 — AI for MEMS**
 *Variation-Aware, Uncertainty-Calibrated Surrogate Models for MEMS Resonator Design*  
-Tanmay Deshmukh, Vellore Institute of Technology · Mentor: Dr. Rajan Kumar Pandey, SENSE, VIT Vellore
+Tanmay Deshmukh (24BVD0091), Vellore Institute of Technology · Mentor: Dr. Rajan Kumar Pandey, IEEE Senior Member no. 90887906, SENSE, VIT Vellore
 
 ---
 

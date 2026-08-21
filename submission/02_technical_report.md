@@ -2,8 +2,8 @@
 
 **ISMC 2026 · Track 2 — AI for MEMS** · sub-track: *data-driven process & yield optimization*
 
-**Team** Tanmay Deshmukh, [reg. no.], Vellore Institute of Technology, Vellore  
-**Faculty mentor** Dr. Rajan Kumar Pandey, Professor, Dept. of Micro & Nanoelectronics, SENSE, VIT Vellore — IEEE member no. [TO CONFIRM]  
+**Team** Tanmay Deshmukh, 24BVD0091, Vellore Institute of Technology, Vellore  
+**Faculty mentor** Dr. Rajan Kumar Pandey, Professor, Dept. of Micro & Nanoelectronics, SENSE, VIT Vellore — **IEEE Senior Member**, no. 90887906  
 **Repository** `github.com/tanmaydeshmukh2106/mems-yield`
 
 ---
