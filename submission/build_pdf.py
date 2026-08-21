@@ -8,6 +8,7 @@ A4, professional typography, tables ruled rather than boxed, page-break control
 so headings do not strand at the foot of a page.
 """
 
+import base64
 import pathlib
 import re
 import markdown
@@ -116,6 +117,20 @@ li { margin-bottom: 1.1mm; text-align: justify; }
 
 a { color: #1a4f7a; text-decoration: none; }
 
+img {
+  display: block; max-width: 100%; height: auto;
+  margin: 2.5mm auto 1mm auto;
+  border: 0.4pt solid #d9dde3; border-radius: 2px;
+  page-break-inside: avoid; break-inside: avoid;
+}
+/* an italic line immediately after a figure is its caption */
+img + em, p > img + em { display: block; }
+.caption, p em:only-child {
+  display: block; font-size: 7.6pt; color: #454b53;
+  text-align: center; margin: 0 0 3.5mm 0; font-style: italic;
+}
+figure { margin: 0 0 3mm 0; page-break-inside: avoid; break-inside: avoid; }
+
 /* the header identity block: team / mentor / repository */
 .meta { font-size: 8.6pt; line-height: 1.5; color: #333a42; margin-bottom: 3mm; }
 """
@@ -129,8 +144,8 @@ HTML_SHELL = """<!doctype html>
 
 # One-page documents are legitimately set tighter than multi-page ones.
 COMPACT = """
-@page { size: A4; margin: 12mm 13mm 11mm 13mm; }
-body { font-size: 8.35pt; line-height: 1.30; max-width: 184mm; }
+@page { size: A4; margin: 11mm 12mm 10mm 12mm; }
+body { font-size: 8.05pt; line-height: 1.26; max-width: 186mm; }
 h1 { font-size: 14.5pt; margin-bottom: 1.4mm; }
 h1 + p { font-size: 8.8pt; }
 h2 { font-size: 9.6pt; margin: 3.4mm 0 1.4mm 0; }
@@ -145,8 +160,8 @@ li { margin-bottom: 0.7mm; }
 
 
 REPORT = """
-@page { size: A4; margin: 13mm 14mm 12mm 14mm; }
-body { font-size: 8.25pt; line-height: 1.28; max-width: 184mm; }
+@page { size: A4; margin: 12mm 13mm 11mm 13mm; }
+body { font-size: 7.95pt; line-height: 1.26; max-width: 186mm; }
 h1 { font-size: 14pt; margin-bottom: 1.4mm; }
 h1 + p { font-size: 8.8pt; }
 h2 { font-size: 9.3pt; margin: 3.2mm 0 1.3mm 0; }
@@ -163,6 +178,28 @@ li { margin-bottom: 0.7mm; }
 """
 
 
+def embed_images(html: str, base: pathlib.Path) -> str:
+    """Inline every local image as a base64 data URI.
+
+    A submitted PDF must be self-contained: if the reviewer receives an HTML or
+    prints from a different directory, relative image paths break silently and
+    the figures vanish. Inlining makes that impossible.
+    """
+    def repl(m):
+        src = m.group(1)
+        if src.startswith(("http://", "https://", "data:")):
+            return m.group(0)
+        path = (base / src).resolve()
+        if not path.exists():
+            print(f"  ! missing image: {src}")
+            return m.group(0)
+        mime = "image/png" if path.suffix.lower() == ".png" else "image/jpeg"
+        b64 = base64.b64encode(path.read_bytes()).decode("ascii")
+        return m.group(0).replace(src, f"data:{mime};base64,{b64}")
+
+    return re.sub(r'<img[^>]*src="([^"]+)"', repl, html)
+
+
 def convert(md_path: pathlib.Path) -> pathlib.Path:
     text = md_path.read_text(encoding="utf-8")
     if "pitch" in md_path.name:
@@ -175,6 +212,7 @@ def convert(md_path: pathlib.Path) -> pathlib.Path:
         text,
         extensions=["tables", "fenced_code", "sane_lists", "attr_list"],
     )
+    html = embed_images(html, md_path.parent)
     title = re.sub(r"[#*]", "", text.splitlines()[0]).strip()
     out = md_path.with_suffix(".html")
     out.write_text(HTML_SHELL.format(title=title, css=css, body=html),

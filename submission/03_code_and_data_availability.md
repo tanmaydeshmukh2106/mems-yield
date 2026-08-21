@@ -49,7 +49,7 @@ Generated outputs committed for convenience:
 | `results/fem_selected_designs.csv` | ROM vs FEM for the three competing designs |
 | `results/fem_convergence.csv` | mesh-refinement study |
 | `results/assumption_robustness.csv` | 13 process-assumption variants |
-| `results/fig1–fig8 .png` | all figures |
+| `results/fig1–fig8 .png` | all eight figures, reproduced in the *Results & Validation* document |
 | `comsol_points.csv` | 40 geometries staged for a COMSOL cross-check (not run; licence unavailable) |
 
 `results/dataset.csv` (~6 MB) is deliberately **not** committed: it is regenerated

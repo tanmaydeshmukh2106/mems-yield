@@ -126,6 +126,9 @@ split is never seen during fitting, which is what makes the conformal guarantee 
 
 ## 5 · Results
 
+*Figures, full tables, mesh convergence and the 13-variant robustness sweep are in the
+accompanying* **Results & Validation** *document.*
+
 ### 5.1 Surrogate accuracy — 4,556 held-out designs
 
 Predicting the **as-fabricated mean frequency**:
