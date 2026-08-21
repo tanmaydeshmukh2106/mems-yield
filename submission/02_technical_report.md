@@ -29,9 +29,9 @@ demonstration that the transfer changes design decisions, not merely accuracy fi
 
 | | Contribution |
 |:--|:--|
-| **C1** | A MEMS surrogate trained on the *distribution* of as-fabricated performance (mean, spread, yield) rather than nominal frequency — to our knowledge the first. It replaces the **Monte Carlo**, not the FEM solve. |
-| **C2** | Quantified evidence that nominal-geometry optimisation actively selects worse designs — measured against a *steelmanned* industrial baseline. |
-| **C3** | Calibrated uncertainty on a MEMS surrogate: distribution-free coverage within 0.8 pp of target at every level. We found no prior MEMS surrogate reporting it. |
+| **C1** | A MEMS surrogate trained on the *distribution* of as-fabricated performance (mean, spread, yield) rather than nominal frequency — to our knowledge the first. It replaces the **Monte Carlo** — the repeated re-simulation used to estimate scatter — not the FEM solve. |
+| **C2** | Quantified evidence that nominal-geometry optimisation actively selects worse designs — measured against the strongest version of current industrial practice, not a weak one. |
+| **C3** | Calibrated uncertainty on a MEMS surrogate: predictions come with intervals whose hit rate is guaranteed, and the measured rate lands within 0.8 pp of the promise at every level. We found no prior MEMS surrogate reporting it. |
 | **C4** | A physics-residual target formulation for MEMS surrogates: **7.71 % → 0.43 %** error, 18×, at zero additional cost. |
 | **C5** | A process-engineering layer — Sobol attribution, Cpk/ppm, tolerance allocation — not reported in the AI-for-MEMS surrogate work we surveyed. |
 
@@ -117,7 +117,8 @@ reduced for yield, a discontinuous indicator function.
 
 ## 4 · Model architecture
 
-Three prediction levels, so the baseline is **steelmanned rather than strawmanned**:
+Three levels of prediction, so the baseline is the **strongest form of current practice**, not a
+weak one built to lose:
 
 - **L1 nominal** — MLP: nominal geometry → nominal *f*. The literature template.
 - **L2 bias-compensated** — deterministic physics at the *mean* as-fabricated geometry. Standard
@@ -166,6 +167,10 @@ Yield prediction: MLP MAE 1.01 pp, r = 0.979 (0.954 on viable designs); gradient
 
 ### 5.2 Calibrated uncertainty (C3)
 
+Split conformal prediction turns a point prediction into an interval with a *guaranteed* hit
+rate, assuming nothing about the model, the errors, or their distribution. If it promises 90 %,
+then 90 % of true values should land inside — and they do:
+
 | Target | Measured (constant width) | Measured (normalised) |
 |--:|--:|--:|
 | 80 % | 80.7 % | 80.6 % |
@@ -194,7 +199,8 @@ confirms our selection ranks **2nd of 115,998** (87.5 % vs 89.1 % best achievabl
 
 ### 5.4 Process-engineering layer (C5)
 
-**Sobol variance attribution.** M3 carries **2.5× less total frequency variance**
+**Sobol variance attribution** apportions the total output scatter among the input parameters,
+answering *which* one is responsible. M3 carries **2.5× less total frequency variance**
 (4.40 → 1.74 × 10⁻⁵), and the attribution shows the mechanism: the sidewall-taper share falls
 from **35.6 % to 14.3 %**, because taper removes an absolute `h·tan α` from the width and a wider
 beam on a thinner layer dilutes it. *The optimiser rediscovered a fabrication strategy it was
@@ -224,7 +230,8 @@ study of **460 devices on one SOI wafer** independently supports the thickness t
 
 **3D FEM**, in-repo and licence-free (scikit-fem, quadratic serendipity hexahedra). The threat
 addressed is specific: the methods select from different regions of the design box, so a
-slenderness-dependent ROM error could bias the comparison.
+slenderness-dependent error in the reduced-order model (ROM, our fast analytical physics) could
+bias the comparison.
 
 | Design | Slenderness | ROM | FEM | Error |
 |:--|--:|--:|--:|--:|
@@ -262,8 +269,11 @@ formulation is device-agnostic, the demonstration is not.
 
 ## 8 · Reproducibility
 
-`pip install -r requirements.txt && python run_all.py` — under three minutes on a laptop CPU, six
-pinned dependencies, no GPU or commercial solver. `tests.py` runs 21 verification checks;
+Every number in this report can be checked from scratch in under three minutes on a laptop:
+`pip install -r requirements.txt && python run_all.py`. There is no dataset to download and none
+to take on trust — it is *generated* from a fixed random seed, so the training data cannot have
+been curated to favour the result, and a reviewer re-running gets the identical 1.46 M samples.
+Six pinned dependencies, no GPU, no commercial solver. `tests.py` runs 21 verification checks;
 `src/fem.py` reproduces the FEM anchoring; `notebooks/demo.ipynb` executes the argument
 interactively on a free Colab runtime. All randomness is seeded, the candidate pool uses a
 different seed from training, and final scoring uses a fresh unseen seed. Every reported number

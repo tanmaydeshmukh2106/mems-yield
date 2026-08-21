@@ -10,9 +10,19 @@ Repository: `github.com/tanmaydeshmukh2106/mems-yield` · Interactive notebook: 
 
 ---
 
-Every figure and number below is emitted by `python run_all.py` (≈60 s, CPU) into `results/`,
-and by `python src/fem.py` (≈2 min) for the finite-element study. A machine-readable
+Every figure and number below is emitted by `python run_all.py` (≈60 s on a laptop CPU) into
+`results/`, and by `python src/fem.py` (≈2 min) for the finite-element study. A machine-readable
 `results/results.json` carries all of it. Nothing here is hand-drawn or hand-tabulated.
+
+**Four terms used throughout, in case they are unfamiliar:**
+
+| Term | What it means here |
+|:--|:--|
+| **Monte Carlo sweep** | re-simulating one design many times with randomly perturbed dimensions, to see how much its performance scatters |
+| **Surrogate** | a small neural network that predicts the outcome of that sweep directly, skipping the simulations |
+| **Conformal prediction** | a calibration step that converts a point prediction into an interval with a *guaranteed* hit rate, assuming nothing about the model or the errors |
+| **Sobol indices** | a decomposition apportioning the total output scatter among the input parameters — *which* parameter is responsible, and how much |
+
 
 ---
 
@@ -167,9 +177,10 @@ adaptive intervals absorb it rather than inflating every prediction.
 
 ![Conformal coverage](../mems-yield/results/fig3_coverage.png)
 
-*Promised versus delivered coverage. We found no prior MEMS surrogate reporting this — a mean
-error is not actionable inside a design loop; a calibrated interval tells you when to fall back
-to FEM.*
+*Promised versus delivered coverage: if the method promises 90 %, 90.6 % of true values actually
+land inside its intervals. We found no prior MEMS surrogate reporting this. It matters because a
+mean error tells a designer nothing about any individual prediction, whereas a calibrated
+interval says when the surrogate is out of its depth and full FEM is required.*
 
 ## 5 · Device calibration against measured silicon
 
@@ -360,6 +371,10 @@ python src/fem.py    # 3D FEM anchoring study      ~2 min
 ```
 
 Six pinned dependencies. No GPU, no deep-learning framework, no commercial solver, no licence of
-any kind. The dataset is *generated*, not downloaded — 1.46 M physics evaluations rebuilt from a
-fixed seed in five seconds, so the data is exactly as portable and as auditable as the code.
-An interactive Colab notebook (`notebooks/demo.ipynb`) executes the full argument end to end.
+any kind.
+
+The dataset is **generated, not downloaded** — 1.46 M physics evaluations rebuilt from a fixed
+random seed in five seconds. That is a stronger guarantee than publishing a data file: there is
+no curated set of samples that could have been selected to favour the result, and every reviewer
+who re-runs gets bit-identical data. An interactive Colab notebook
+(`notebooks/demo.ipynb`) executes the full argument end to end without installing anything.

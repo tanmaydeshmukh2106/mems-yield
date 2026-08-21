@@ -27,9 +27,9 @@ Five contributions, stated separately because they are separable. Each is reprod
 
 | # | Contribution | Evidence |
 |:--|:--|:--|
-| **C1** | **Reframing the surrogate target.** To our knowledge the first MEMS surrogate trained to predict the *distribution* of as-fabricated performance — mean, spread, and yield — rather than the nominal frequency. The surrogate replaces the **Monte Carlo**, not the FEM solve. | §5, §6.1 |
-| **C2** | **Demonstrating adverse selection.** Nominal-geometry optimisation does not merely lose accuracy; it *systematically prefers* high-sensitivity designs. Quantified against a steelmanned industrial baseline, not a strawman. | §6.3 |
-| **C3** | **Calibrated uncertainty on a MEMS surrogate.** Split conformal prediction gives distribution-free coverage guarantees; measured coverage is within 0.8 pp of target at every level. We found no prior MEMS surrogate that reports whether it knows when it is wrong. | §6.2 |
+| **C1** | **Reframing the surrogate target.** To our knowledge the first MEMS surrogate trained to predict the *distribution* of as-fabricated performance — mean, spread, and yield — rather than the nominal frequency. It replaces the **Monte Carlo** — the repeated re-simulation used to estimate scatter — not the FEM solve. | §5, §6.1 |
+| **C2** | **Demonstrating adverse selection.** Nominal-geometry optimisation does not merely lose accuracy; it *systematically prefers* high-sensitivity designs. Quantified against the strongest version of current industrial practice, not a weak one. | §6.3 |
+| **C3** | **Calibrated uncertainty on a MEMS surrogate.** Split conformal prediction converts point predictions into intervals with a *guaranteed* hit rate, assuming nothing about the model or the errors; measured coverage is within 0.8 pp of target at every level. We found no prior MEMS surrogate that reports whether it knows when it is wrong. | §6.2 |
 | **C4** | **Physics-residual learning.** Predicting the shift from the closed-form prior instead of the frequency cut error **7.71 % → 0.43 %** (18×) and tightened conformal intervals 33×. | §5 |
 | **C5** | **A process-engineering layer not reported in the AI-for-MEMS work we surveyed.** Sobol variance attribution, Cpk / ppm capability, and tolerance allocation — turning a design result into an equipment specification. | §7 |
 

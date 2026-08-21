@@ -29,12 +29,14 @@ and yield — from nominal geometry alone.
 
 > **The surrogate does not replace the FEM solve. It replaces the Monte Carlo.**
 
-Ground truth per design is a 64-sample QMC sweep over six modelled process perturbations; the
-surrogate returns the same statistics in one forward pass, **91× faster** — which is what makes
+Ground truth for one design means simulating it 64 times over with randomly perturbed
+dimensions — a Monte Carlo sweep — and looking at the spread of what comes out. The surrogate
+returns those same statistics in a single forward pass, **91× faster** — which is what makes
 yield-aware search tractable inside an optimiser loop, and means the speedup claim holds whether
 the underlying physics is analytical or FEM. **Physics-residual learning** (predicting the shift
 from the closed-form prior, not the frequency) cut error **7.71 % → 0.43 %**. **Split conformal
-prediction** gives distribution-free coverage: 90 % target, 90.6 % measured.
+prediction** — a calibration step that converts point predictions into intervals with a
+*guaranteed* hit rate — delivers what it promises: 90 % target, 90.6 % measured.
 
 ## Novelty
 
@@ -46,7 +48,7 @@ into MEMS and what it reveals. Four separable contributions, each reproduced by 
 | | |
 |:--|:--|
 | **N1** | A MEMS surrogate trained on the **distribution** of as-fabricated performance rather than nominal frequency — to our knowledge the first |
-| **N2** | Quantified evidence that nominal optimisation **actively selects worse designs**, measured against a *steelmanned* industrial baseline |
+| **N2** | Quantified evidence that nominal optimisation **actively selects worse designs**, measured against the strongest version of current industrial practice |
 | **N3** | **Calibrated uncertainty** on a MEMS surrogate — distribution-free coverage within 0.8 pp at every level; we found no prior MEMS surrogate reporting it |
 | **N4** | A **physics-residual** target formulation for MEMS surrogates — **18× accuracy gain** at zero additional cost |
 
@@ -80,13 +82,15 @@ turn, **ours wins 13 of 13 variants**.
 
 ## Impact on MEMS
 
-The same machinery answers what a process engineer actually asks. Sobol attribution identifies
-**which** parameter costs the yield — and shows our optimiser suppressed the sidewall-taper
+The same machinery answers what a process engineer actually asks. Sobol variance attribution — apportioning the output
+scatter among the input parameters — identifies **which** one costs the yield — and shows our optimiser suppressed the sidewall-taper
 contribution from 35.6 % to 14.3 % by choosing a wider beam on a thinner device layer,
 **rediscovering a fabrication strategy it was never told**. Inverting the problem gives an
 equipment specification: 99 % yield needs etch-bias σ tightened 15 → 8.9 nm. Results are reported
 in Cpk and ppm — the language manufacturing already uses.
 
-**Reproducibility.** `pip install -r requirements.txt && python run_all.py` — under three minutes
-on CPU, six pinned dependencies, no GPU or commercial solver. The dataset is *generated*: 1.46 M
-evaluations from a fixed seed in five seconds. 21 verification checks; interactive Colab notebook.
+**Reproducibility.** Every number above can be checked from scratch in three minutes on a laptop:
+`pip install -r requirements.txt && python run_all.py`. There is no dataset to download and none
+to distrust — it is *generated* from a fixed random seed, so the training data cannot have been
+curated to favour the result, and anyone re-running gets the identical 1.46 M samples. A one-click
+Colab notebook runs the whole argument without installing anything.
